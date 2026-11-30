@@ -119,6 +119,14 @@ function CommissionRows({ rates, commission, svcs, barber }) {
   )
 }
 
+// Detalle de Vitrina / Bebidas en «Para el local»: clientes + consumo de barberos
+function shopSub(fromClients, fromBarbers, barberCut) {
+  const parts = []
+  if (fromBarbers > 0) parts.push(`Clientes $${fmt(fromClients)} + consumo de barberos $${fmt(fromBarbers)}`)
+  if (barberCut > 0) parts.push(`$${fmt(barberCut)} pagado a barberos en comisiones`)
+  return parts.length ? parts.join(' · ') : '100% local'
+}
+
 function MoneyRow({ label, sub, amount, highlight, icon: Icon }) {
   return (
     <div className="flex items-center justify-between py-3 border-b border-dark-400/40 last:border-0">
@@ -203,6 +211,10 @@ export default function DayClosingPage() {
   const saleTotal = s => Number(s.total_services || 0) + Number(s.total_products || 0) + Number(s.total_drinks || 0) + Number(s.tip || 0) + Number(s.surcharge_amt || 0)
   // Consumo personal de barberos (precio especial) — entra al local, se descuenta a cada barbero
   const totalConsumption = barberPurchases.reduce((sum, p) => sum + Number(p.subtotal || 0), 0)
+  // Separado por tipo: lo que consumen los barberos se suma a Bebidas / Vitrina del local
+  const isDrinkPurchase = p => p.item_type === 'drink'
+  const consumptionDrinks   = barberPurchases.filter(isDrinkPurchase).reduce((sum, p) => sum + Number(p.subtotal || 0), 0)
+  const consumptionProducts = totalConsumption - consumptionDrinks
   const grandTotal     = sales.reduce((sum, s) => sum + saleTotal(s), 0) + totalConsumption
   // Ventas que vinieron de un turno reservado online (ya pagadas por adelantado)
   const reservedSales = sales.filter(x => x.booking_id)
@@ -221,6 +233,9 @@ export default function DayClosingPage() {
   // Comisión pagada a barberos por bebidas con % propio (por defecto, bebidas es 100% local)
   const drinkBarberCut = groupDrinksByPct(sales.flatMap(s => s.sale_items || [])).reduce((sum, g) => sum + g.barberAmt, 0)
   const shopFromDrinks = totalDrinks - drinkBarberCut
+  // Lo que muestra el cierre en Vitrina / Bebidas: ventas a clientes + consumo de barberos
+  const localProducts = shopFromProducts + consumptionProducts
+  const localDrinks   = shopFromDrinks + consumptionDrinks
   // Lo que retiene el local de los servicios: su % de comisión + servicios de ventas sin barbero (100% local)
   const shopFromServices = totalShop - shopFromProducts - shopFromDrinks - totalSurcharge - shopTips - totalConsumption
   // Lo que efectivamente se les pagó a los barberos por comisión de servicios (sin contar propinas)
@@ -239,7 +254,10 @@ export default function DayClosingPage() {
   // ── Por barbero ──
   const byBarber = barbers.map(b => {
     const bSales = sales.filter(s => s.barber_id === b.id)
-    const consumption = barberPurchases.filter(p => p.barber_id === b.id).reduce((sum, p) => sum + Number(p.subtotal || 0), 0)
+    const bPurchases   = barberPurchases.filter(p => p.barber_id === b.id)
+    const consumption  = bPurchases.reduce((sum, p) => sum + Number(p.subtotal || 0), 0)
+    const consDrinks   = bPurchases.filter(isDrinkPurchase).reduce((sum, p) => sum + Number(p.subtotal || 0), 0)
+    const consProducts = consumption - consDrinks
     if (!bSales.length && !consumption) return null
     const svcs      = bSales.reduce((sum, s) => sum + Number(s.total_services || 0), 0)
     const products  = bSales.reduce((sum, s) => sum + Number(s.total_products || 0), 0)
@@ -256,7 +274,7 @@ export default function DayClosingPage() {
     const commission = earnings - tips - productCommission - drinkCommission
     // Lo que efectivamente se le paga: comisión + propinas, menos lo que consumió a precio de barbero
     const netEarnings = earnings - consumption
-    return { barber: b, count: bSales.length, svcs, products, drinks, tips, earnings, surcharge, rates, commission, productCommission, drinkCommission, consumption, netEarnings, sales: bSales }
+    return { barber: b, count: bSales.length, svcs, products, drinks, tips, earnings, surcharge, rates, commission, productCommission, drinkCommission, consumption, consDrinks, consProducts, netEarnings, sales: bSales }
   }).filter(Boolean)
 
   // ── Ventas sin barbero ──
@@ -288,7 +306,7 @@ export default function DayClosingPage() {
 
     if (byBarber.length) {
       lines.push(``, `👤 A PAGAR:`)
-      byBarber.forEach(({ barber, count, svcs, tips, earnings, rates, commission, productCommission, drinkCommission, consumption, netEarnings }) => {
+      byBarber.forEach(({ barber, count, svcs, tips, earnings, rates, commission, productCommission, drinkCommission, consumption, consDrinks, consProducts, netEarnings }) => {
         const rateLabel = rates.length > 1
           ? `comisión mixta: ${rates.map(r => `${r.pct}%`).join(' / ')}`
           : `${rates[0]?.pct ?? barber.commission_pct}% comisión`
@@ -299,7 +317,7 @@ export default function DayClosingPage() {
         if (productCommission > 0) lines.push(`   Comisión vitrina: $${fmt(productCommission)}`)
         if (drinkCommission > 0) lines.push(`   Comisión bebidas: $${fmt(drinkCommission)}`)
         if (tips > 0) lines.push(`   Propinas:         $${fmt(tips)}`)
-        if (consumption > 0) lines.push(`   Consumo propio:   -$${fmt(consumption)}`)
+        if (consumption > 0) lines.push(`   Consumo propio:   -$${fmt(consumption)}${consDrinks > 0 && consProducts > 0 ? ` (bebidas $${fmt(consDrinks)} · vitrina $${fmt(consProducts)})` : consDrinks > 0 ? ' (bebidas)' : ' (vitrina)'}`)
         lines.push(`   → COBRAR:          $${fmt(netEarnings)}`)
       })
     }
@@ -308,9 +326,8 @@ export default function DayClosingPage() {
       ``, `🏪 LOCAL: $${fmt(totalShop)}`,
       shopFromServices > 0 ? `   Servicios (comisión${noBarberSales.length ? ' + sin barbero' : ''}): $${fmt(shopFromServices)}` : null,
       shopTips > 0 ? `   Propinas sin barbero: $${fmt(shopTips)}` : null,
-      totalProducts > 0 ? `   Vitrina:            $${fmt(shopFromProducts)}${productBarberCut > 0 ? ` (+ $${fmt(productBarberCut)} a barberos)` : ''}` : null,
-      totalDrinks   > 0 ? `   Bebidas:            $${fmt(shopFromDrinks)}${drinkBarberCut > 0 ? ` (+ $${fmt(drinkBarberCut)} a barberos)` : ''}` : null,
-      totalConsumption > 0 ? `   Consumo de barberos: $${fmt(totalConsumption)}` : null,
+      (totalProducts > 0 || consumptionProducts > 0) ? `   Vitrina:            $${fmt(localProducts)}${consumptionProducts > 0 ? ` (incluye $${fmt(consumptionProducts)} consumo barberos)` : ''}${productBarberCut > 0 ? ` (+ $${fmt(productBarberCut)} a barberos)` : ''}` : null,
+      (totalDrinks > 0 || consumptionDrinks > 0)     ? `   Bebidas:            $${fmt(localDrinks)}${consumptionDrinks > 0 ? ` (incluye $${fmt(consumptionDrinks)} consumo barberos)` : ''}${drinkBarberCut > 0 ? ` (+ $${fmt(drinkBarberCut)} a barberos)` : ''}` : null,
       totalSurcharge > 0 ? `   Recargo pagos:      $${fmt(totalSurcharge)}` : null,
     )
 
@@ -434,7 +451,7 @@ export default function DayClosingPage() {
             <div>
               <SectionLabel>A pagarle a cada barbero</SectionLabel>
               <div className="flex flex-col gap-3">
-                {byBarber.map(({ barber, count, svcs, products, drinks, tips, earnings, surcharge, rates, commission, productCommission, drinkCommission, consumption, netEarnings, sales: bSales }) => (
+                {byBarber.map(({ barber, count, svcs, products, drinks, tips, earnings, surcharge, rates, commission, productCommission, drinkCommission, consumption, consDrinks, consProducts, netEarnings, sales: bSales }) => (
                   <div key={barber.id} className="card">
                     {/* Encabezado */}
                     <div className="flex items-center gap-3 mb-4">
@@ -521,7 +538,12 @@ export default function DayClosingPage() {
                             <Coins size={11} className="text-violet-300/60 shrink-0" />
                             <div className="min-w-0">
                               <p className="text-cream/55 text-xs">Consumo propio</p>
-                              <p className="text-cream/25 text-[11px]">A precio de barbero</p>
+                              <p className="text-cream/25 text-[11px]">
+                                A precio de barbero
+                                {consDrinks > 0 && consProducts > 0
+                                  ? ` · bebidas $${fmt(consDrinks)} · vitrina $${fmt(consProducts)}`
+                                  : consDrinks > 0 ? ' · bebidas' : ' · vitrina'}
+                              </p>
                             </div>
                           </div>
                           <span className="text-red-400/60 text-sm font-medium shrink-0">-${fmt(consumption)}</span>
@@ -621,24 +643,21 @@ export default function DayClosingPage() {
                 {shopTips > 0 && (
                   <MoneyRow icon={Coins} label="Propinas sin barbero" sub="Quedan para el local" amount={shopTips} />
                 )}
-                {totalProducts > 0 && (
+                {(totalProducts > 0 || consumptionProducts > 0) && (
                   <MoneyRow
                     icon={ShoppingBag}
                     label="Vitrina"
-                    sub={productBarberCut > 0 ? `$${fmt(productBarberCut)} pagado a barberos en comisiones` : '100% local'}
-                    amount={shopFromProducts}
+                    sub={shopSub(shopFromProducts, consumptionProducts, productBarberCut)}
+                    amount={localProducts}
                   />
                 )}
-                {totalDrinks > 0 && (
+                {(totalDrinks > 0 || consumptionDrinks > 0) && (
                   <MoneyRow
                     icon={Droplets}
                     label="Bebidas"
-                    sub={drinkBarberCut > 0 ? `$${fmt(drinkBarberCut)} pagado a barberos en comisiones` : '100% local'}
-                    amount={shopFromDrinks}
+                    sub={shopSub(shopFromDrinks, consumptionDrinks, drinkBarberCut)}
+                    amount={localDrinks}
                   />
-                )}
-                {totalConsumption > 0 && (
-                  <MoneyRow icon={Coins} label="Consumo de barberos" sub="Precio especial, ya descontado a cada barbero" amount={totalConsumption} />
                 )}
                 {totalSurcharge > 0 && (
                   <MoneyRow
