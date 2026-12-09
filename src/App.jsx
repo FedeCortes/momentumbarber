@@ -96,7 +96,7 @@ export default function App() {
       } />
       <Route path="/suscripcion" element={
         !session ? <Navigate to="/login" replace />
-          : blocked ? <SubscriptionPage />
+          : (blocked || tenant?.plan === 'saas') ? <SubscriptionPage />
           : <Navigate to="/" replace />
       } />
 

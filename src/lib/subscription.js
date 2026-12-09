@@ -1,8 +1,22 @@
 // Estado de la suscripción de una barbería.
 // Las barberías creadas a mano (plan 'legacy' o sin la columna todavía) NUNCA se bloquean.
 export const SAAS_PRICE = import.meta.env.VITE_SAAS_PRICE || '$15.000'
-export const SAAS_SUBSCRIBE_URL = import.meta.env.VITE_MP_SUBSCRIBE_URL || ''
 export const SAAS_WHATSAPP = import.meta.env.VITE_SAAS_WHATSAPP || ''
+
+import { supabase } from './supabase'
+
+// Crea la suscripción mensual en Mercado Pago (función del servidor) y devuelve el link de pago
+export async function startSubscription(payerEmail) {
+  const { data: { session } } = await supabase.auth.getSession()
+  const r = await fetch('/.netlify/functions/mp-subscribe', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${session?.access_token || ''}` },
+    body: JSON.stringify({ payer_email: payerEmail }),
+  })
+  const data = await r.json().catch(() => ({}))
+  if (!r.ok || !data.url) throw new Error(data.error || 'error')
+  return data.url
+}
 
 export function subscriptionState(tenant) {
   if (!tenant || tenant.plan !== 'saas') return { kind: 'legacy', blocked: false }
