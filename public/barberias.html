@@ -7,12 +7,12 @@
 <meta name="theme-color" content="#0F0D0A">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Momentum Barber — turnos online y caja de tu barbería · primer mes $4.990</title>
+<title>Momentum Barber — dejá de ser el secretario de tu barbería · primer mes $4.990</title>
 
 <!-- Compartir el link (WhatsApp, redes) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Momentum Barber">
-<meta property="og:title" content="Tu barbería ordenada: turnos online, caja y comisiones · primer mes $4.990">
+<meta property="og:title" content="Dejá de ser el secretario de tu barbería · primer mes $4.990">
 <meta property="og:description" content="El cierre de caja de tu barbería en 15 segundos: cuánto entró, cuánto le toca a cada barbero y cuánto te queda a vos. Sin cuaderno ni calculadora.">
 <meta property="og:image" content="/icon-512.png">
 <meta property="og:locale" content="es_AR">
@@ -317,7 +317,91 @@
   footer { border-top: 1px solid var(--edge); padding-block: 2rem; margin-top: 1rem; }
   .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; font-family: var(--font-mono); font-size: .74rem; color: var(--muted); }
   .footer-script { font-family: var(--font-script); font-size: 1.6rem; color: var(--gold); }
+
+  /* ── Página de venta v2 ── */
+  .pain { color: #E0614F; }
+  .win { color: #6FCF8E; }
+  .block { padding-block: 3.2rem; }
+  .narrow { max-width: 44rem; }
+  .h1-big { font-size: clamp(2.8rem, 9vw, 5rem); line-height: .95; margin-top: .8rem; }
+  .h2-big { font-size: clamp(2rem, 6.5vw, 3.2rem); line-height: 1; margin: .6rem 0 1.6rem; }
+  .lede2 { font-size: 1.12rem; color: var(--ink); margin: 1.2rem 0; max-width: 34rem; }
+  .ticks { display: grid; gap: .45rem; margin-bottom: 1.6rem; }
+  .ticks li { padding-left: 1.6rem; position: relative; color: var(--muted); }
+  .ticks li::before { content: "✕"; position: absolute; left: 0; color: #E0614F; font-weight: 800; }
+  .btn-big { font-size: .95rem; padding: 1.15em 1.6em; }
+  .hero2 { padding-block: 2.5rem 2rem; }
+  .hero2-grid { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 900px) { .hero2-grid { grid-template-columns: 1.15fr .85fr; } }
+  .hero-cta small { display: block; margin-top: .9rem; color: var(--muted); font-family: var(--font-mono); font-size: .74rem; }
+
+  .phone2 { position: relative; max-width: 300px; margin: 3rem auto 0; width: 100%; }
+  .phone2-screen { background: #F4EFE6; color: #1C1712; border: 8px solid #0b0907; border-radius: 2rem; padding: 1.1rem 1rem 1.2rem; box-shadow: 0 30px 60px var(--shadow); font-size: .82rem; }
+  .p2-head { display: flex; gap: .6rem; align-items: center; margin-bottom: .8rem; }
+  .p2-head b { display: block; font-size: .95rem; } .p2-head small { color: #7a6e5f; }
+  .p2-logo { width: 2.2rem; height: 2.2rem; border-radius: .6rem; background: #1C1712; color: var(--gold); display: grid; place-items: center; font-weight: 800; }
+  .p2-label { font-weight: 700; margin: .7rem 0 .35rem; font-size: .75rem; color: #5a5046; }
+  .p2-chip { display: flex; justify-content: space-between; border: 1px solid #ddd2c0; border-radius: .6rem; padding: .45rem .6rem; margin-bottom: .3rem; background: #fff; }
+  .p2-chip.on { border-color: var(--gold); background: #fbf3e3; font-weight: 700; }
+  .p2-row { display: flex; align-items: center; gap: .35rem; }
+  .p2-av { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: #1C1712; color: #fff; display: inline-grid; place-items: center; font-size: .7rem; }
+  .p2-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem; margin-top: .45rem; }
+  .p2-slots span { text-align: center; border: 1px solid #ddd2c0; border-radius: .45rem; padding: .3rem 0; background: #fff; }
+  .p2-slots .busy { background: #f6dcd7; color: #b0433a; border-color: #eec2bb; text-decoration: line-through; }
+  .p2-slots .on { background: #1C1712; color: var(--gold-bright); border-color: #1C1712; font-weight: 700; }
+  .p2-pay { background: #fff; border: 1px dashed #c9b893; border-radius: .6rem; padding: .5rem .6rem; }
+  .p2-pay small { color: #2f8a4f; }
+  .p2-btn { margin-top: .7rem; background: var(--gold); color: #1C1712; text-align: center; font-weight: 800; border-radius: .6rem; padding: .6rem; }
+  .p2-toast { position: absolute; right: -6px; top: -46px; background: #12301e; color: #b6f0c8; border: 1px solid #2f6d45; font-family: var(--font-mono); font-size: .7rem; padding: .5rem .7rem; border-radius: .5rem; box-shadow: 0 10px 25px var(--shadow); max-width: 85%; }
+
+  .pains { display: grid; gap: 1px; background: var(--edge); border: 1px solid var(--edge); border-radius: .8rem; overflow: hidden; }
+  @media (min-width: 720px) { .pains { grid-template-columns: 1fr 1fr; } }
+  .pain-card { background: var(--surface); padding: 1.4rem 1.5rem; }
+  .pain-card b { font-family: var(--font-mono); color: #E0614F; font-size: .85rem; }
+  .pain-card p { margin: .4rem 0 0; color: var(--muted); }
+
+  .calc { background: var(--surface); border: 1px solid var(--edge); border-radius: .8rem; padding: 2rem 1.5rem; }
+  .calc-grid { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; margin-bottom: 1.2rem; }
+  .calc-grid label { font-family: var(--font-mono); font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .calc-in { display: flex; align-items: center; gap: .3rem; background: var(--bg); border: 1px solid var(--edge); border-radius: .4rem; padding: .55rem .7rem; margin-top: .4rem; }
+  .calc-in span { color: var(--muted); }
+  .calc-in input { all: unset; width: 100%; color: var(--ink); font-size: 1.2rem; font-family: var(--font-body); font-weight: 700; }
+  .calc-out { font-size: 1.25rem; margin: 0 0 .4rem; }
+  .calc-out b { font-family: var(--font-display); font-size: 2.2rem; letter-spacing: .02em; }
+  .calc-vs { color: var(--muted); margin: 0; }
+
+  .steps2 { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  @media (min-width: 820px) { .steps2 { grid-template-columns: repeat(3, 1fr); } }
+  .steps2 li { display: flex; gap: 1rem; background: var(--surface); border: 1px solid var(--edge); border-radius: .8rem; padding: 1.4rem; }
+  .steps2 li > b { font-family: var(--font-display); font-size: 2.4rem; color: var(--gold); line-height: 1; }
+  .steps2 h3 { font-size: 1.3rem; } .steps2 p { color: var(--muted); margin: .3rem 0 0; font-size: .95rem; }
+
+  .cmp { border: 1px solid var(--edge); border-radius: .8rem; overflow: hidden; }
+  .cmp-row { display: grid; grid-template-columns: .8fr 1fr 1fr; gap: .6rem; padding: .85rem 1rem; border-top: 1px solid var(--edge); font-size: .92rem; }
+  .cmp-row:first-child { border-top: 0; }
+  .cmp-row > span:first-child { color: var(--muted); font-family: var(--font-mono); font-size: .74rem; text-transform: uppercase; }
+  .cmp-head { background: var(--surface); font-family: var(--font-mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; }
+
+  .guarantee { margin-top: 1.4rem; border: 1px solid rgba(111,207,142,.35); background: rgba(111,207,142,.07); border-radius: .6rem; padding: .9rem 1rem; text-align: left; }
+  .guarantee b { color: #6FCF8E; } .guarantee p { margin: .25rem 0 0; color: var(--ink); font-size: .92rem; }
+  .prose { color: var(--muted); font-size: 1.05rem; }
+
+  .faq { display: grid; gap: 1px; background: var(--edge); border: 1px solid var(--edge); border-radius: .8rem; overflow: hidden; }
+  @media (min-width: 820px) { .faq { grid-template-columns: 1fr 1fr; } }
+
+  .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom)); background: rgba(15,13,10,.96); border-top: 1px solid var(--edge); }
+  .sticky-cta b { font-family: var(--font-display); font-size: 1.6rem; color: var(--gold); } .sticky-cta small { color: var(--muted); }
+  @media (min-width: 900px) { .sticky-cta { display: none; } }
+  @media (max-width: 899px) { footer { padding-bottom: 5.5rem; } }
 </style>
+<!-- Pixel de Meta: poner el ID en PIXEL_ID cuando esté creado -->
+<script>
+  var PIXEL_ID = '';
+  if (PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL_ID); fbq('track', 'PageView');
+  }
+</script>
 </head>
 <body>
 <header>
@@ -347,272 +431,128 @@
 <main>
 
   <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <svg class="pole-decor" viewBox="0 0 60 160" aria-hidden="true">
-        <defs>
-          <pattern id="poleStripesHero" width="22" height="22" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
-            <rect width="22" height="22" fill="var(--parchment)"/>
-            <rect width="8" height="22" fill="var(--oxblood)"/>
-            <rect x="11" width="8" height="22" fill="var(--steel)"/>
-          </pattern>
-        </defs>
-        <rect x="15" y="20" width="30" height="112" rx="14" fill="url(#poleStripesHero)" stroke="#0F0D0A" stroke-width="2"/>
-        <circle cx="30" cy="14" r="11" fill="#0F0D0A" stroke="var(--gold)" stroke-width="2"/>
-        <rect x="9" y="128" width="42" height="14" rx="4" fill="#0F0D0A" stroke="var(--gold)" stroke-width="2"/>
-      </svg>
-
+  <section class="hero2">
+    <div class="wrap hero2-grid">
       <div>
-        <span class="eyebrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7.5" r="2.3"/><circle cx="17" cy="16.5" r="2.3"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-          Gestión para barberías
-        </span>
-        <h1>La app que le ahorra <br><em>100 horas al año</em> <br>a tu barbería.</h1>
-        <p class="lede">Tus clientes reservan solos con tu link, y a la noche el cierre está hecho en 15 segundos: cuánto entró, cuánto le toca a cada barbero y cuánto te queda a vos.</p>
-        <div class="hero-stats">
-          <div class="hero-stat"><b>15&nbsp;s</b><span>y el cierre está</span></div>
-          <div class="hero-stat"><b>0</b><span>papeles ni calculadora</span></div>
-          <div class="hero-stat"><b>10&nbsp;min</b><span>configurar todo</span></div>
-        </div>
+        <span class="eyebrow">Para dueños de barbería</span>
+        <h1 class="h1-big">Dejá de ser el <span class="pain">secretario</span> de tu barbería.</h1>
+        <p class="lede2">Tus clientes sacan turno solos, <b class="win">pagan la seña al reservar</b> y a la noche el cierre ya está: cuánto entró, cuánto le toca a cada barbero y cuánto te queda a vos.</p>
+        <ul class="ticks">
+          <li>Se terminan los turnos por WhatsApp a las 11 de la noche</li>
+          <li>Se terminan los que reservan y no vienen</li>
+          <li>Se terminan las cuentas de comisiones con la calculadora</li>
+        </ul>
         <div class="hero-cta">
-          <a class="btn btn-primary js-buy" href="#oferta">Quiero mi primer mes a $4.990</a>
-          <small>Después $15.000 por mes. Sin permanencia, cancelás cuando quieras.</small>
+          <a class="btn btn-primary btn-big js-buy" href="#oferta">Quiero mi primer mes a $4.990</a>
+          <small>Después $15.000/mes · sin permanencia · garantía de 7 días</small>
         </div>
       </div>
 
-      <div class="proof">
-        <div class="phone">
-          <div class="phone-screen">
-            <div class="phone-notch"></div>
-            <div class="phone-label">Cierre · hoy</div>
-            <div class="phone-card">
-              <span class="cl-total-label">Total recaudado</span>
-              <span class="cl-total" data-count="284500" data-prefix="$">$284.500</span>
-              <div class="cl-methods">
-                <span>Efectivo<b>$180.000</b></span><span>Tarjeta<b>$104.500</b></span>
-              </div>
-              <div class="cl-sub">A pagar a los barberos</div>
-              <div class="cl-row"><span>Nicolás</span><b>$34.200</b></div>
-              <div class="cl-row"><span>Lucas</span><b>$29.800</b></div>
-              <div class="cl-row"><span>Fran</span><b>$22.100</b></div>
-              <div class="cl-local">
-                <span>Queda para el local</span>
-                <b class="cl-local-amt" data-count="128400" data-prefix="$">$128.400</b>
-              </div>
-              <div class="phone-note">Listo apenas cerrás. Se comparte por WhatsApp.</div>
-            </div>
+      <!-- Mockup: la página de turnos que ve el cliente -->
+      <div class="phone2" aria-label="Así reserva tu cliente">
+        <div class="phone2-screen">
+          <div class="p2-head">
+            <span class="p2-logo">BC</span>
+            <div><b>Barber Club</b><small>Reservá tu turno</small></div>
           </div>
+          <p class="p2-label">1 · Elegí el servicio</p>
+          <div class="p2-chip on">Corte + barba <span>$12.000</span></div>
+          <div class="p2-chip">Corte <span>$9.000</span></div>
+          <p class="p2-label">2 · Barbero y horario</p>
+          <div class="p2-row"><span class="p2-av">M</span> Martín <span class="p2-av">L</span> Lucas</div>
+          <div class="p2-slots">
+            <span class="busy">10:00</span><span>10:40</span><span class="on">11:20</span><span>12:00</span><span class="busy">14:00</span><span>14:40</span>
+          </div>
+          <p class="p2-label">3 · Seña para confirmar</p>
+          <div class="p2-pay">Seña $4.000 · Alias <b>barber.club</b><br><small>Subí el comprobante y listo ✓</small></div>
+          <div class="p2-btn">Reservar 11:20 con Lucas</div>
         </div>
-        <div class="receipt">
-          <div class="receipt-row"><span>CIERRE</span><span>MAR 12</span></div>
-          <div class="receipt-rule"></div>
-          <div class="receipt-row"><span>EFECTIVO</span><span>$180.000</span></div>
-          <div class="receipt-row"><span>TARJETA</span><span>$104.500</span></div>
-          <div class="receipt-rule"></div>
-          <div class="receipt-row"><span>NICOLAS</span><span>$34.200</span></div>
-          <div class="receipt-row"><span>LUCAS</span><span>$29.800</span></div>
-          <div class="receipt-row"><span>FRAN</span><span>$22.100</span></div>
-          <div class="receipt-rule"></div>
-          <div class="receipt-row receipt-total"><span>LOCAL</span><span>$128.400</span></div>
-          <div class="receipt-foot">Enviado por WhatsApp · 20:47</div>
-        </div>
+        <div class="p2-toast">✓ Nuevo turno · Lucas 11:20 · seña recibida</div>
       </div>
-    </div>
-
-    <div class="flourish" aria-hidden="true">
-      <svg viewBox="0 0 220 40" fill="none" stroke="currentColor" stroke-width="1.4">
-        <path d="M2 22c22-20 44-20 60-4c11 11 22 11 32 0c16-16 44-16 66 4" stroke-linecap="round"/>
-        <circle cx="110" cy="20" r="2.6" fill="currentColor" stroke="none"/>
-      </svg>
     </div>
   </section>
 
-  <!-- CÓMO ENTRA UNA VENTA -->
-  <section>
+  <!-- DOLOR -->
+  <section class="block">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          Cómo entra una venta
-        </span>
-        <h2>Cada corte se anota dos veces. A propósito.</h2>
+      <span class="eyebrow">Si tenés barbería, esto te pasa</span>
+      <h2 class="h2-big">Cortás todo el día. <span class="pain">Y encima atendés el teléfono.</span></h2>
+      <div class="pains">
+        <div class="pain-card"><b>📱 23:40 h</b><p>«¿Tenés turno mañana a la tarde?». Contestás desde la cama, porque si no, se va a otra barbería.</p></div>
+        <div class="pain-card"><b>🪑 Silla vacía</b><p>Reservó, le guardaste el horario, rechazaste a otro… y no vino. Ese turno ya no se recupera.</p></div>
+        <div class="pain-card"><b>🧮 Domingo con calculadora</b><p>Sumando cortes del cuaderno para pagar comisiones. Y siempre hay uno que dice que le falta.</p></div>
+        <div class="pain-card"><b>🤷 ¿Cuánto ganaste?</b><p>Entra plata todos los días, pero a fin de mes no sabés cuánto quedó para vos.</p></div>
       </div>
+    </div>
+  </section>
 
-      <div class="roles">
-        <div class="role-card">
-          <span class="role-tag">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/><line x1="8.5" y1="8.5" x2="21" y2="21"/><line x1="8.5" y1="15.5" x2="21" y2="3"/></svg>
-            El barbero
-          </span>
-          <h3>Anota lo suyo</h3>
-          <p>Apenas termina el corte, lo carga en su celular: servicio, propina, método de pago. Le sirve para saber, en el momento, cuánto va a cobrar.</p>
-          <span class="tail">Es su registro. No es la venta oficial.</span>
+  <!-- CALCULADORA -->
+  <section class="block" id="calculadora">
+    <div class="wrap">
+      <div class="calc">
+        <span class="eyebrow">Hacé la cuenta</span>
+        <h2 class="h2-big">¿Cuánta plata te cuestan <span class="pain">los que no vienen?</span></h2>
+        <div class="calc-grid">
+          <label>Precio de tu corte
+            <div class="calc-in"><span>$</span><input id="c-price" type="number" inputmode="numeric" value="9000" min="0" step="500"></div>
+          </label>
+          <label>Faltazos por semana
+            <div class="calc-in"><input id="c-noshow" type="number" inputmode="numeric" value="4" min="0" step="1"></div>
+          </label>
         </div>
-
-        <div class="role-card">
-          <span class="role-tag">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v13H4z"/><path d="M4 7l2-3h12l2 3"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
-            El mostrador
-          </span>
-          <h3>Registra la venta real</h3>
-          <p>Quien cobra en la caja carga la venta como pasó de verdad. <strong style="color:var(--gold-bright)">Esta</strong> es la que cuenta para el cierre, las estadísticas y el stock.</p>
-          <span class="tail">La fuente de la verdad.</span>
-        </div>
+        <p class="calc-out">Perdés <b id="c-loss" class="pain">$144.000</b> por mes en sillas vacías.</p>
+        <p class="calc-vs">Momentum sale <b class="win">$15.000 por mes</b>. Con que la seña te salve <b id="c-cuts">2</b> turnos, ya se pagó sola.</p>
       </div>
+    </div>
+  </section>
 
-      <div class="roles-note">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 7 17l-4-4"/><path d="M22 10 12.5 19.5"/></svg>
-        <p><strong>Momentum compara las dos.</strong> Si el barbero anotó $9.000 y en caja se cobró $9.000, listo. Si no coinciden, lo ves antes de cerrar el día — no a fin de mes cuando ya no te acordás.</p>
+  <!-- SOLUCIÓN -->
+  <section class="block">
+    <div class="wrap">
+      <span class="eyebrow">Qué hace Momentum</span>
+      <h2 class="h2-big">Tu barbería <span class="win">se maneja sola</span>. Vos cortás.</h2>
+      <div class="grid-features">
+        <div class="feature"><h3>Turnos online con tu link</h3><p>Lo pegás en tu Instagram y en WhatsApp. El cliente elige servicio, barbero y horario solo, las 24 horas, sin bajar nada.</p></div>
+        <div class="feature"><h3>Seña al reservar</h3><p>Le pedís la seña por link de pago o alias y sube el comprobante. El que paga, viene. Y si no viene, la plata queda para el local.</p></div>
+        <div class="feature"><h3>Agenda por barbero</h3><p>Cada barbero con sus horarios. Los ocupados se ven en rojo: nunca más dos clientes al mismo turno.</p></div>
+        <div class="feature"><h3>Comisiones solas</h3><p>Cada barbero tiene su porcentaje, y si un servicio paga distinto, lo cambiás. La app saca la cuenta de cada corte.</p></div>
+        <div class="feature"><h3>Cierre en 15 segundos</h3><p>Cuánto entró, en efectivo y transferencia, cuánto le pagás a cada barbero y cuánto te queda. Listo para mandar por WhatsApp.</p></div>
+        <div class="feature"><h3>Con tu logo y tu nombre</h3><p>Tus clientes ven tu barbería, no la nuestra. Se instala en cualquier celular como una app.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- COMO ARRANCAS -->
+  <section class="block">
+    <div class="wrap">
+      <span class="eyebrow">Hoy mismo</span>
+      <h2 class="h2-big">Andando en 10 minutos</h2>
+      <ol class="steps2">
+        <li><b>1</b><div><h3>Pagás tu primer mes</h3><p>$4.990 con Mercado Pago. Te llega el acceso al mail en el momento.</p></div></li>
+        <li><b>2</b><div><h3>Cargás tu barbería</h3><p>Nombre, servicios, precios y barberos. O sumá «Te la dejamos configurada» y lo hacemos nosotros.</p></div></li>
+        <li><b>3</b><div><h3>Compartís tu link</h3><p>En la bio de Instagram y en tu estado de WhatsApp. Desde ese día, los turnos entran solos.</p></div></li>
+      </ol>
     </div>
   </section>
 
   <!-- COMPARACION -->
-  <section>
+  <section class="block">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow" style="--i:0">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l7 7M18 4l-7 7M11 11l-7 9M11 11l7 9"/></svg>
-          La posta
-        </span>
-        <h2>¿Te suena conocido?</h2>
-      </div>
-      <div class="compare">
-        <div class="ticket ticket-before">
-          <span class="ticket-tag">Sin Momentum</span>
-          <ul>
-            <li>Anotás cada corte en un cuaderno o en las notas del celular</li>
-            <li>A la noche sacás la calculadora y rezás para que cierre</li>
-            <li>Un barbero pregunta cuánto le toca y improvisás la respuesta</li>
-            <li>Te quedás sin gel o sin bebida en medio de un corte</li>
-            <li>A fin de mes no tenés idea de qué barbero rindió más</li>
-          </ul>
-        </div>
-        <div class="ticket ticket-after">
-          <span class="ticket-tag">Con Momentum</span>
-          <ul>
-            <li>Cada barbero anota lo suyo; el mostrador carga la venta real</li>
-            <li>La comisión se calcula sola, por barbero y hasta por servicio</li>
-            <li>Si un registro no cuadra con la caja, te enterás en el día</li>
-            <li>Cada barbero ve solo lo suyo — lo que factura el local es tuyo</li>
-            <li>El stock de vitrina y bebidas baja solo y avisa antes de que falte</li>
-            <li>Estadísticas completas: por barbero, por fecha, por método de pago</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURES -->
-  <section>
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2"/><line x1="10" y1="18.5" x2="14" y2="18.5"/></svg>
-          Qué hace
-        </span>
-        <h2>Lo que hoy hacés a mano, acá se hace solo</h2>
-      </div>
-      <div class="grid-features">
-
-        <div class="feature">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16" rx="2"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6.5"/><line x1="16" y1="2.5" x2="16" y2="6.5"/><path d="m9 15 2 2 4-4"/></svg>
-          </div>
-          <h3>Turnos online con tu link</h3>
-          <p>Lo pegás en tu Instagram y en WhatsApp. El cliente elige barbero, servicio y horario, y vos lo ves en la agenda. Se terminó contestar mensajes a las 11 de la noche.</p>
-        </div>
-
-        <div class="feature">
-          <div class="icon">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="9" cy="8" r="3"/><circle cx="9" cy="24" r="3"/>
-              <line x1="11.5" y1="9.8" x2="27" y2="27"/><line x1="11.5" y1="22.2" x2="27" y2="5"/>
-              <circle cx="16.2" cy="16" r=".9" fill="currentColor" stroke="none"/>
-            </svg>
-          </div>
-          <h3>Comisión por barbero y por servicio</h3>
-          <p>Cada barbero tiene su porcentaje. Y si un corte puntual paga distinto, lo cambiás sin tocar el resto.</p>
-        </div>
-
-        <div class="feature">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2.7-4.3 6-6.5 10-6.5s7.3 2.2 10 6.5c-2.7 4.3-6 6.5-10 6.5S4.7 16.3 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
-          </div>
-          <h3>El barbero ve lo suyo, nada más</h3>
-          <p>En su celular aparece cuánto le corresponde a él. Cuánto factura el local es información tuya, no de toda la barbería.</p>
-        </div>
-
-        <div class="feature">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v18l-2.5-1.5L13 20l-1.8-1.5L9.5 20 7 18.5 6 20V2Z"/><line x1="8.5" y1="7" x2="15.5" y2="7"/><line x1="8.5" y1="10.5" x2="15.5" y2="10.5"/><line x1="8.5" y1="14" x2="12.5" y2="14"/></svg>
-          </div>
-          <h3>Cierre de caja automático</h3>
-          <p>Se arma solo con las ventas del mostrador: servicios, vitrina, bebidas, propinas y recargos, todo separado y sumado.</p>
-        </div>
-
-        <div class="feature">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 8l9-4 9 4-9 4-9-4Z"/><path d="M3 8v8l9 4 9-4V8"/><path d="M12 12v8"/>
-            </svg>
-          </div>
-          <h3>Control de stock, si lo querés</h3>
-          <p>Cargás cuántas unidades tenés de cada bebida y producto. La app avisa en rojo cuándo reponer y no deja vender algo que no está. Lo prendés y apagás cuando quieras.</p>
-        </div>
-
-        <div class="feature">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="20" y2="21"/><rect x="5.5" y="13" width="3" height="8"/><rect x="10.5" y="8" width="3" height="13"/><rect x="15.5" y="4" width="3" height="17"/></svg>
-          </div>
-          <h3>Estadísticas para tomar decisiones</h3>
-          <p>Gráficos por barbero, por método de pago y por el rango de fechas que quieras. Sabés qué día rinde más sin sacar la cuenta.</p>
-        </div>
-
-        <div class="feature">
-          <div class="icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2"/><line x1="10" y1="18.5" x2="14" y2="18.5"/></svg>
-          </div>
-          <h3>Se instala en cualquier celular</h3>
-          <p>No hace falta comprar un equipo ni instalar nada raro en la barbería. Andá desde el celular que ya tenés.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- COMO FUNCIONA -->
-  <section>
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v6h8V4"/></svg>
-          Cómo funciona
-        </span>
-        <h2>Tres pasos, todos los días</h2>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <span class="step-num">01 — Durante el día</span>
-          <h3>Se carga cada corte</h3>
-          <p>El barbero anota lo suyo en el celular. El mostrador registra la venta real cuando cobra. Cada uno tarda diez segundos.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">02 — Momentum calcula</span>
-          <h3>Sin que nadie saque cuentas</h3>
-          <p>Comisión de cada barbero según su porcentaje, propinas, productos, recargos por tarjeta. Al instante y sin errores.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">03 — A la noche</span>
-          <h3>El cierre ya está</h3>
-          <p>Cuánto entró, cuánto va para cada barbero y cuánto queda para el local. Un toque y lo pasás por WhatsApp.</p>
-        </div>
+      <span class="eyebrow">La diferencia</span>
+      <h2 class="h2-big">Cuaderno y WhatsApp vs. Momentum</h2>
+      <div class="cmp">
+        <div class="cmp-row cmp-head"><span></span><span>Cuaderno + WhatsApp</span><span class="win">Momentum</span></div>
+        <div class="cmp-row"><span>Turnos</span><span class="pain">Contestás vos, a toda hora</span><span>Los saca el cliente solo</span></div>
+        <div class="cmp-row"><span>Faltazos</span><span class="pain">Silla vacía y plata perdida</span><span>Seña al reservar</span></div>
+        <div class="cmp-row"><span>Comisiones</span><span class="pain">Calculadora y discusiones</span><span>Calculadas en cada corte</span></div>
+        <div class="cmp-row"><span>Cierre del día</span><span class="pain">Media hora sumando</span><span>15 segundos</span></div>
+        <div class="cmp-row"><span>¿Cuánto ganaste?</span><span class="pain">Ni idea</span><span>Al peso, por día y por mes</span></div>
       </div>
     </div>
   </section>
 
   <!-- OFERTA -->
-  <section id="oferta">
+  <section class="block" id="oferta">
     <div class="wrap">
       <div class="offer">
         <span class="eyebrow" style="justify-content:center">Para arrancar hoy</span>
@@ -621,78 +561,58 @@
         <p class="then">tu primer mes · después $15.000 por mes</p>
         <ul>
           <li>Turnos online con el link de tu barbería</li>
+          <li>Seña al reservar para cortar los faltazos</li>
           <li>Agenda por barbero, sin turnos pisados</li>
           <li>Comisión de cada barbero calculada sola</li>
           <li>Cierre de caja en 15 segundos</li>
           <li>Clientes, productos, stock y estadísticas</li>
-          <li>Tu logo y tu nombre, en el celular de todos</li>
-          <li>Te ayudamos por WhatsApp a dejarla andando</li>
+          <li>Tu logo y tu nombre en el celular de todos</li>
+          <li>Ayuda por WhatsApp con una persona, no con un robot</li>
         </ul>
-        <a class="btn btn-primary btn-wide js-buy" href="#oferta">Quiero mi primer mes a $4.990</a>
+        <a class="btn btn-primary btn-big btn-wide js-buy" href="#oferta">Quiero mi primer mes a $4.990</a>
+        <div class="guarantee">
+          <b>Garantía de 7 días</b>
+          <p>Si en la primera semana sentís que no te sirve, nos escribís y te devolvemos los $4.990. Sin vueltas.</p>
+        </div>
         <span class="fine">Pagás con Mercado Pago. Sin permanencia: cancelás cuando quieras.</span>
       </div>
     </div>
   </section>
 
-  <!-- PREGUNTAS RAPIDAS -->
-  <section>
+  <!-- ORIGEN -->
+  <section class="block">
+    <div class="wrap narrow">
+      <span class="eyebrow">De dónde salió</span>
+      <h2 class="h2-big">No la hicimos en una oficina.</h2>
+      <p class="prose">Momentum nació adentro de una barbería que la usa todos los días desde hace meses. Cada botón está porque un barbero lo pidió: el cierre que se manda por WhatsApp, la seña, el «no vino». Por eso es simple: está hecha para usar con las manos ocupadas, entre corte y corte.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.2 9.3a2.9 2.9 0 0 1 5.6 1c0 2-2.8 2.5-2.8 2.5"/><line x1="12" y1="17" x2="12" y2="17.01"/></svg>
-          Antes de que preguntes
-        </span>
-        <h2>Lo que siempre nos preguntan</h2>
-      </div>
+      <span class="eyebrow">Preguntas</span>
+      <h2 class="h2-big">Lo que siempre nos preguntan</h2>
       <div class="faq">
-        <div class="faq-item">
-          <h3>¿Hay que instalar algo o comprar un equipo?</h3>
-          <p>No. Funciona en el celular que ya tenés: se agrega a la pantalla de inicio como una app y listo.</p>
-        </div>
-        <div class="faq-item">
-          <h3>¿Quién carga las ventas oficiales?</h3>
-          <p>Quien atiende el mostrador y cobra. Esa es la venta que cuenta. El registro del barbero es aparte y sirve para comparar.</p>
-        </div>
-        <div class="faq-item">
-          <h3>¿Y si el barbero anota mal o se olvida?</h3>
-          <p>No pasa nada: lo que vale es la venta del mostrador. La app solo te muestra dónde el registro del barbero no coincide, para que lo revises.</p>
-        </div>
-        <div class="faq-item">
-          <h3>¿El barbero puede ver la facturación del local?</h3>
-          <p>No. En su celular solo ve sus cortes y lo que le corresponde a él. Los números del local son solo tuyos.</p>
-        </div>
-        <div class="faq-item">
-          <h3>¿Y si atiendo solo, sin barberos?</h3>
-          <p>Cargás todo vos desde el mostrador y listo. El registro por barbero es opcional: lo usás cuando sos varios.</p>
-        </div>
-        <div class="faq-item">
-          <h3>¿Sirve si vendo productos y bebidas además de cortes?</h3>
-          <p>Sí. Vitrina, bebidas, propinas y recargos van separados del corte, y si querés llevás el stock de cada cosa.</p>
-        </div>
-        <div class="faq-item">
-          <h3>¿Cuánto tardo en tenerla andando?</h3>
-          <p>Cargás tu equipo y tus precios una vez —unos diez minutos— y ya registrás ventas. El resto se aprende usándola.</p>
-        </div>
-        <div class="faq-item">
-          <h3>¿Mis datos quedan guardados?</h3>
-          <p>Todo se guarda en la nube y lo ves desde cualquier celular. Cada barbería tiene su propio espacio, separado del resto.</p>
-        </div>
+        <div class="faq-item"><h3>¿No sé nada de tecnología, la voy a poder usar?</h3><p>Sí. Si usás WhatsApp, usás Momentum. Y si no querés tocar nada, sumá «Te la dejamos configurada» y te la entregamos lista.</p></div>
+        <div class="faq-item"><h3>¿Mis clientes tienen que bajar una app?</h3><p>No. Tocan tu link, eligen el horario y listo. No se crean cuenta ni descargan nada.</p></div>
+        <div class="faq-item"><h3>¿Cómo cobro la seña?</h3><p>Ponés tu link de pago o tu alias. El cliente paga, sube el comprobante y vos confirmás el turno. La plata va directo a tu cuenta.</p></div>
+        <div class="faq-item"><h3>¿Qué pasa después del primer mes?</h3><p>Sigue a $15.000 por mes con débito automático de Mercado Pago. Sin permanencia: la cancelás cuando quieras y tus datos no se borran.</p></div>
+        <div class="faq-item"><h3>¿Sirve si atiendo solo?</h3><p>Sí. Te ahorrás contestar turnos y sabés cuánto ganás. Si después sumás barberos, los agregás en un minuto.</p></div>
+        <div class="faq-item"><h3>¿El barbero ve cuánto factura el local?</h3><p>No. Cada barbero ve lo suyo: sus turnos y lo que le corresponde. La plata del local la ves vos.</p></div>
+        <div class="faq-item"><h3>¿Y si no me convence?</h3><p>Tenés 7 días de garantía: nos escribís y te devolvemos los $4.990.</p></div>
       </div>
     </div>
   </section>
 
   <!-- CTA FINAL -->
-  <section>
+  <section class="block">
     <div class="wrap">
       <div class="cta-final">
-        <span class="eyebrow" style="justify-content:center">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          Dale, hablemos
-        </span>
-        <h2 style="margin-top:.6rem">Tu barbería ordenada<br>desde hoy</h2>
-        <p>Primer mes a $4.990. Si tenés dudas antes de arrancar, escribinos y te la mostramos.</p>
-        <a class="btn btn-primary js-buy" href="#oferta">Quiero mi primer mes a $4.990</a>
-        <p style="margin:1rem auto 0"><a class="js-wa" href="#" target="_blank" rel="noopener" style="text-decoration:underline">Prefiero hablar por WhatsApp</a></p>
+        <h2 class="h2-big">Mañana tus turnos <span class="win">entran solos</span>.</h2>
+        <p>Primer mes a $4.990. Garantía de 7 días. Sin permanencia.</p>
+        <a class="btn btn-primary btn-big js-buy" href="#oferta">Quiero mi primer mes a $4.990</a>
+        <p style="margin:1rem auto 0"><a class="js-wa" href="#" target="_blank" rel="noopener" style="text-decoration:underline">¿Dudas? Escribinos por WhatsApp</a></p>
       </div>
     </div>
   </section>
@@ -707,9 +627,15 @@
   </div>
 </footer>
 
+<!-- Barra fija en el celular -->
+<div class="sticky-cta">
+  <div><b>$4.990</b> <small>primer mes</small></div>
+  <a class="btn btn-primary js-buy" href="#oferta">Empezar</a>
+</div>
+
 <script>
   (function () {
-    var msg = 'Hola! Quiero saber más de Momentum Barber para mi barbería.';
+    var msg = 'Hola! Quiero saber más de Momentum para mi barbería.';
     var href = 'https://wa.me/5491121608606?text=' + encodeURIComponent(msg);
     document.querySelectorAll('.js-wa').forEach(function (a) { a.href = href; });
 
@@ -718,42 +644,22 @@
     if (CHECKOUT_URL) {
       document.querySelectorAll('.js-buy').forEach(function (a) {
         a.href = CHECKOUT_URL + window.location.search; // conserva los UTM del anuncio
+        a.addEventListener('click', function () {
+          try { if (window.fbq) fbq('track', 'InitiateCheckout', { value: 4990, currency: 'ARS' }); } catch (e) {}
+        });
       });
     }
 
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Mockup del cierre: aparición + conteo de los números
-    var proof = document.querySelector('.proof');
-    if (proof && !reduce) {
-      function fmt(n) { return Math.round(n).toLocaleString('es-AR'); }
-      function countUp(el) {
-        var target = parseInt(el.getAttribute('data-count'), 10);
-        var prefix = el.getAttribute('data-prefix') || '';
-        if (isNaN(target)) return;
-        var start = null, dur = 900;
-        function step(t) {
-          if (start === null) start = t;
-          var p = Math.min((t - start) / dur, 1);
-          var eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = prefix + fmt(target * eased);
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
-      }
-      function run() {
-        proof.classList.add('in');
-        proof.querySelectorAll('[data-count]').forEach(countUp);
-      }
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
-          if (entries[0].isIntersecting) { run(); io.disconnect(); }
-        }, { threshold: 0.3 });
-        io.observe(proof);
-      } else {
-        setTimeout(run, 150);
-      }
+    // Calculadora de faltazos
+    var price = document.getElementById('c-price'), ns = document.getElementById('c-noshow');
+    var loss = document.getElementById('c-loss'), cuts = document.getElementById('c-cuts');
+    function fmt(n) { return '$' + Math.round(n).toLocaleString('es-AR'); }
+    function calc() {
+      var p = Math.max(0, +price.value || 0), n = Math.max(0, +ns.value || 0);
+      loss.textContent = fmt(p * n * 4);
+      cuts.textContent = p > 0 ? Math.max(1, Math.ceil(15000 / p)) : '—';
     }
+    price.addEventListener('input', calc); ns.addEventListener('input', calc); calc();
   })();
 </script>
 </body>
