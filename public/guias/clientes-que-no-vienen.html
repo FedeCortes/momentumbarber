@@ -96,5 +96,15 @@ footer{border-top:1px solid var(--edge);margin-top:2.5rem;padding:1.5rem 0 5.5re
 </main>
 <footer><div class="wrap">Momentum Barber · gestión para barberías, hecha en Argentina · <a href="/guias">Guías para barberías</a> · <a href="/barberias">Conocé la app</a></div></footer>
 <div class="sticky"><span><b>7 días gratis</b> · sin tarjeta</span><a class="btn" href="/barberias?utm_source=guia&utm_medium=barra&utm_campaign=guias-clientes-que-no-vienen">Probar gratis</a></div>
+<script>
+/* Contador de visitas (sin cookies): guarda qué guía se leyó, cuándo y de dónde vino. Solo se puede leer desde Supabase. */
+(function(){try{
+  if(location.hostname!=='momentumbarber.com.ar'||/bot|crawl|spider|preview/i.test(navigator.userAgent))return;
+  var q=new URLSearchParams(location.search);
+  fetch('https://fovmlalxiqhralwmgkau.supabase.co/rest/v1/guide_views',{method:'POST',keepalive:true,
+    headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZvdm1sYWx4aXFocmFsd21na2F1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3MTEyMjgsImV4cCI6MjA5ODI4NzIyOH0.TtD_mc8s6zcyt8qpdykxLIWtvXts621y2zDRjC2rdsw','authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZvdm1sYWx4aXFocmFsd21na2F1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI3MTEyMjgsImV4cCI6MjA5ODI4NzIyOH0.TtD_mc8s6zcyt8qpdykxLIWtvXts621y2zDRjC2rdsw','content-type':'application/json','prefer':'return=minimal'},
+    body:JSON.stringify({path:location.pathname.slice(0,200),referrer:(document.referrer||'').slice(0,300)||null,utm_source:(q.get('utm_source')||'').slice(0,80)||null})});
+}catch(e){}})();
+</script>
 </body>
 </html>
