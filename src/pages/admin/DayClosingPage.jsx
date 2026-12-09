@@ -150,6 +150,7 @@ function MoneyRow({ label, sub, amount, highlight, icon: Icon }) {
 
 export default function DayClosingPage() {
   const { tenant } = useAuth()
+  const simple = tenant?.plan === 'saas' // versión simple para barberías nuevas; las de siempre ven todo
   const today = format(new Date(), 'yyyy-MM-dd')
   const [from, setFrom] = useState(today)
   const [to, setTo]     = useState(today)
@@ -331,7 +332,7 @@ export default function DayClosingPage() {
       totalSurcharge > 0 ? `   Recargo pagos:      $${fmt(totalSurcharge)}` : null,
     )
 
-    if (custStats && custStats.attended.length > 0) {
+    if (custStats && custStats.attended.length > 0 && !simple) {
       lines.push(``, `👥 CLIENTES: ${custStats.attended.length} con nombre · ${custStats.newIds.size} nuevo${custStats.newIds.size === 1 ? '' : 's'}`)
     }
 
@@ -561,7 +562,7 @@ export default function DayClosingPage() {
           )}
 
           {/* ── CLIENTES ── */}
-          {custStats && (
+          {custStats && !simple && (
             <div>
               <SectionLabel>Clientes</SectionLabel>
               <div className="card">

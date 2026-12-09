@@ -21,6 +21,7 @@ async function withRetry(build, tries = 3) {
 
 export default function AdminDashboard() {
   const { tenant } = useAuth()
+  const simple = tenant?.plan === 'saas' // versión simple para barberías nuevas; las de siempre ven todo
   const [stats, setStats] = useState({ todaySales: 0, todayTotal: 0, monthTotal: 0, barberCount: 0, todayDrafts: 0, todayShop: 0, monthExpenses: 0 })
   const [loading, setLoading] = useState(true)
   const [growth, setGrowth] = useState(null) // clientes nuevos; null = cargando o falló (no se muestra)
@@ -130,7 +131,7 @@ export default function AdminDashboard() {
       )}
 
       {/* Clientes nuevos */}
-      {growth && (
+      {growth && !simple && (
         <Link to="/admin/customers" className="card-hover flex items-center gap-4 mb-7 group">
           <div className="w-10 h-10 rounded-xl flex items-center justify-center border text-emerald-400 bg-emerald-500/12 border-emerald-500/20 shrink-0">
             <Contact size={18} />

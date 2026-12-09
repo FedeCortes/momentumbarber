@@ -940,6 +940,7 @@ function LogoSection({ tenantId }) {
 
 export default function ConfigPage() {
   const { tenant, stockEnabled, setStockEnabled } = useAuth()
+  const simple = tenant?.plan === 'saas' // versión simple para barberías nuevas; las de siempre ven todo
   const [adminPass, setAdminPass] = useState('')
   const [showPass, setShowPass] = useState(false)
   const [savingPass, setSavingPass] = useState(false)
@@ -1004,8 +1005,8 @@ export default function ConfigPage() {
       </div>
 
       <CatalogSection title="Servicios" tableName="services" tenantId={tenant.id} showPrice />
-      <CatalogSection title="Productos de vitrina" tableName="products" singular="producto" tenantId={tenant.id} showPrice showBarberPrice showCommission showStock={stockEnabled} showPhoto />
-      <CatalogSection title="Bebidas" tableName="drinks" singular="bebida" tenantId={tenant.id} showPrice showBarberPrice showCommission showStock={stockEnabled} showPhoto />
+      <CatalogSection title="Productos de vitrina" tableName="products" singular="producto" tenantId={tenant.id} showPrice showBarberPrice={!simple} showCommission={!simple} showStock={stockEnabled} showPhoto />
+      <CatalogSection title="Bebidas" tableName="drinks" singular="bebida" tenantId={tenant.id} showPrice showBarberPrice={!simple} showCommission={!simple} showStock={stockEnabled} showPhoto />
       <CatalogSection title="Pagadores" tableName="expense_payers" tenantId={tenant.id} showPrice={false} />
       <PaymentMethodSection tenantId={tenant.id} />
 

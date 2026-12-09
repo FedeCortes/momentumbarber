@@ -144,6 +144,7 @@ function ShopBadge() {
 
 export default function SalesPage() {
   const { tenant, stockEnabled, tenantConfig } = useAuth()
+  const simple = tenant?.plan === 'saas' // versión simple para barberías nuevas; las de siempre ven todo
   const [tab, setTab] = useState('venta') // 'venta' | 'consumo'
   const [barbers, setBarbers] = useState([])
   const [services, setServices] = useState([])
@@ -442,7 +443,7 @@ export default function SalesPage() {
       <p className="section-sub mb-5">Registro oficial de venta</p>
 
       {/* ── Tabs: venta a cliente vs. consumo interno de barbero ── */}
-      <div className="flex gap-2 mb-4">
+      {!simple && <div className="flex gap-2 mb-4">
         <button
           onClick={() => setTab('venta')}
           className={`flex-1 px-4 py-2.5 rounded-lg border text-sm font-medium transition-colors ${
@@ -459,7 +460,7 @@ export default function SalesPage() {
         >
           Consumo de barbero
         </button>
-      </div>
+      </div>}
 
       {tab === 'consumo' ? (
         <div className="pb-24 md:pb-0">
