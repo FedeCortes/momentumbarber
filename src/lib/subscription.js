@@ -34,6 +34,18 @@ export function clearAccessCode() {
   try { localStorage.removeItem(CODE_KEY) } catch {}
 }
 
+// Baja de la suscripción (botón de baja): sigue entrando hasta el final de lo pagado
+export async function cancelSubscription() {
+  const { data: { session } } = await supabase.auth.getSession()
+  const r = await fetch('/.netlify/functions/mp-cancel', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${session?.access_token || ''}` },
+  })
+  const data = await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error(data.error || 'error')
+  return data
+}
+
 export function subscriptionState(tenant) {
   if (!tenant || tenant.plan !== 'saas') return { kind: 'legacy', blocked: false }
   const status = tenant.subscription_status

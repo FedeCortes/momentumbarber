@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Lock, MessageCircle, CheckCircle2, Sparkles } from 'lucide-react'
 import BarberPoleMark from '../../components/ui/BarberPoleMark'
 import { useAuth } from '../../context/AuthContext'
-import { SAAS_PRICE, SAAS_WHATSAPP, subscriptionState, startSubscription } from '../../lib/subscription'
+import { SAAS_PRICE, SAAS_WHATSAPP, subscriptionState, startSubscription, cancelSubscription } from '../../lib/subscription'
 import toast from 'react-hot-toast'
 
 // Pago del plan (barberías del plan SaaS). Si terminó la prueba o dejó de pagar, es lo único que ve.
@@ -15,6 +15,8 @@ export default function SubscriptionPage() {
   const [email, setEmail] = useState(session?.user?.email || tenant?.email || '')
   const [loading, setLoading] = useState(false)
   const [checking, setChecking] = useState(false)
+  const [confirmCancel, setConfirmCancel] = useState(false)
+  const [cancelling, setCancelling] = useState(false)
 
   const title = st.kind === 'active' ? 'Tu plan está activo'
     : st.kind === 'trial' ? 'Activá tu plan'
@@ -46,6 +48,22 @@ export default function SubscriptionPage() {
     }
   }
 
+  async function handleCancel() {
+    setCancelling(true)
+    try {
+      const res = await cancelSubscription()
+      await loadProfile(session.user.id, { force: true })
+      toast.success(res.trial_ends_at
+        ? `Listo, no se te cobra más. Seguís entrando hasta el ${new Date(res.trial_ends_at).toLocaleDateString('es-AR')}.`
+        : 'Listo, tu suscripción quedó dada de baja.')
+      setConfirmCancel(false)
+    } catch {
+      toast.error('No pudimos darla de baja. Escribinos y lo hacemos nosotros.')
+    } finally {
+      setCancelling(false)
+    }
+  }
+
   async function handleLogout() {
     await signOut()
     navigate('/login')
@@ -67,6 +85,26 @@ export default function SubscriptionPage() {
             <>
               <p className="text-cream/55 text-sm mb-6">Gracias por confiar en Momentum. El cobro es automático todos los meses.</p>
               <button onClick={() => navigate('/')} className="btn-gold w-full">Volver a la app</button>
+              {tenant?.mp_preapproval_id && (
+                confirmCancel ? (
+                  <div className="mt-5 text-left border border-red-400/30 rounded-xl p-3">
+                    <p className="text-cream/70 text-sm mb-3">¿Seguro? No se te cobra más y seguís entrando hasta el final del mes que ya pagaste.</p>
+                    <div className="flex gap-2">
+                      <button onClick={handleCancel} disabled={cancelling}
+                              className="flex-1 text-sm px-3 py-2 rounded-lg border border-red-400/50 text-red-400 hover:bg-red-400/10">
+                        {cancelling ? 'Dando de baja...' : 'Sí, dar de baja'}
+                      </button>
+                      <button onClick={() => setConfirmCancel(false)} className="flex-1 text-sm px-3 py-2 rounded-lg border border-dark-400 text-cream/60">
+                        No, sigo
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button onClick={() => setConfirmCancel(true)} className="mt-4 text-xs text-cream/35 hover:text-red-400">
+                    Dar de baja la suscripción
+                  </button>
+                )
+              )}
             </>
           ) : (
             <>

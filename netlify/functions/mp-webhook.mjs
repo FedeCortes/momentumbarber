@@ -18,14 +18,30 @@ function validSignature(req, dataId) {
   return hmac.length === parts.v1.length && crypto.timingSafeEqual(Buffer.from(hmac), Buffer.from(parts.v1))
 }
 
+// Al darse de baja sigue entrando hasta el final de lo que ya pagó (o de su prueba):
+// queda como «trial» hasta esa fecha y después la app lo bloquea sola.
+export function accessAfterCancel(tenant, pre) {
+  const ends = [tenant?.subscription_status === 'trial' ? tenant.trial_ends_at : null, pre?.next_payment_date]
+    .filter(Boolean).map(d => new Date(d).getTime()).filter(t => t > Date.now())
+  const until = ends.length ? Math.max(...ends) : null
+  return until
+    ? { subscription_status: 'trial', trial_ends_at: new Date(until).toISOString(), mp_preapproval_id: null }
+    : { subscription_status: 'cancelled', mp_preapproval_id: null }
+}
+
 export async function applyPreapproval(pre) {
   const tenantId = pre?.external_reference
   const next = STATUS[pre?.status]
   if (!tenantId || !next || !/^[0-9a-f-]{36}$/i.test(tenantId)) return 'ignorado'
-  const [tenant] = await sbGet(`tenants?id=eq.${tenantId}&select=id,plan,mp_preapproval_id`)
+  const [tenant] = await sbGet(`tenants?id=eq.${tenantId}&select=id,plan,subscription_status,trial_ends_at,mp_preapproval_id`)
   if (!tenant || tenant.plan !== 'saas') return 'ignorado'
   // Un aviso viejo (de otra suscripción del mismo local) no puede pausar la que está pagando
-  if (next !== 'active' && tenant.mp_preapproval_id && tenant.mp_preapproval_id !== pre.id) return 'ignorado'
+  if (next !== 'active' && tenant.mp_preapproval_id !== pre.id) return 'ignorado'
+  if (next === 'cancelled') {
+    const patch = accessAfterCancel(tenant, pre)
+    await sbPatch(`tenants?id=eq.${tenantId}&plan=eq.saas`, patch)
+    return patch.subscription_status
+  }
   await sbPatch(`tenants?id=eq.${tenantId}&plan=eq.saas`, { subscription_status: next, mp_preapproval_id: pre.id })
   return next
 }

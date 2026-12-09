@@ -125,6 +125,14 @@ export default function AdminLayout() {
                     <p className="text-cream text-sm font-semibold truncate">{displayName}</p>
                     <p className="text-cream/40 text-xs">{role}</p>
                   </div>
+                  {isAdmin && tenant?.plan === 'saas' && (
+                    <button
+                      onClick={() => { setMenuOpen(false); navigate('/suscripcion') }}
+                      className="w-full text-left px-4 py-2.5 text-sm text-cream/60 hover:text-cream hover:bg-dark-300/50 transition-colors"
+                    >
+                      Mi plan
+                    </button>
+                  )}
                   <button
                     onClick={() => { setMenuOpen(false); handleSwitchProfile() }}
                     className="w-full text-left px-4 py-2.5 text-sm text-cream/60 hover:text-cream hover:bg-dark-300/50 transition-colors"
