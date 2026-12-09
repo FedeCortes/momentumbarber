@@ -714,7 +714,7 @@
     document.querySelectorAll('.js-wa').forEach(function (a) { a.href = href; });
 
     // Link del checkout de Impultienda (primer mes $4.990). Vacío = los botones bajan a la oferta.
-    var CHECKOUT_URL = '';
+    var CHECKOUT_URL = 'https://momentum-barberias.impultienda.ar/o/primer-mes-momentum';
     if (CHECKOUT_URL) {
       document.querySelectorAll('.js-buy').forEach(function (a) {
         a.href = CHECKOUT_URL + window.location.search; // conserva los UTM del anuncio
