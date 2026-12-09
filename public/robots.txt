@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /barberias
+Allow: /registrarse
+Disallow: /admin
+Disallow: /barber
+Disallow: /root
+Disallow: /select
+Disallow: /suscripcion
+Disallow: /crear-barberia
+
+Sitemap: https://momentumbarber.com.ar/sitemap.xml

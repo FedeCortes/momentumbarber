@@ -309,7 +309,8 @@ function Shell({ shop, client, onMine, onHome, children }) {
       </header>
       <main className="max-w-md mx-auto px-4 pt-6 pb-16">{children}</main>
       <footer className="max-w-md mx-auto px-4 pb-8 text-center text-[11px] text-cream/25">
-        Reservas con <span className="text-gold/60 font-semibold">Momentum</span>
+        Reservas con{' '}
+        <a href="/barberias?utm_source=reservas&utm_medium=pie&utm_campaign=boca-a-boca" className="text-gold/60 font-semibold hover:text-gold">Momentum</a>
       </footer>
     </div>
   )
