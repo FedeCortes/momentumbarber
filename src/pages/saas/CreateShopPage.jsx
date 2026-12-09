@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Eye, EyeOff } from 'lucide-react'
+import { Eye, EyeOff, Copy, MessageCircle, CheckCircle2 } from 'lucide-react'
 import BarberPoleMark from '../../components/ui/BarberPoleMark'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
@@ -22,6 +22,7 @@ export default function CreateShopPage() {
   const [showPin, setShowPin] = useState(false)
   const [loading, setLoading] = useState(false)
   const [accessCode] = useState(() => rememberAccessCode())
+  const [created, setCreated] = useState(null) // { slug } cuando ya se creó: pantalla «Guardá estos datos»
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -29,7 +30,7 @@ export default function CreateShopPage() {
     if (form.pin.length < 4) return toast.error(ERRORS.clave_corta)
     setLoading(true)
     try {
-      const { error } = await supabase.rpc('saas_create_barbershop', {
+      const { data: slug, error } = await supabase.rpc('saas_create_barbershop', {
         p_name: form.name.trim(),
         p_phone: form.phone.trim(),
         p_admin_pin: form.pin,
@@ -45,17 +46,75 @@ export default function CreateShopPage() {
         return
       }
       clearAccessCode()
-      await loadProfile(session.user.id, { force: true })
-      toast.success('¡Listo! Tu barbería está creada')
-      navigate('/select')
+      setCreated({ slug })
     } finally {
       setLoading(false)
     }
   }
 
+  async function enterShop() {
+    await loadProfile(session.user.id, { force: true })
+    navigate('/select')
+  }
+
   async function handleLogout() {
     await signOut()
     navigate('/login')
+  }
+
+  if (created) {
+    const origin = window.location.origin
+    const email = session?.user?.email || ''
+    const bookingLink = `${origin}/reservar/${created.slug}`
+    const summary = [
+      `Momentum · ${form.name.trim()}`,
+      `Entrar: ${origin}/login`,
+      `Usuario: ${email} (o ${created.slug})`,
+      `Contraseña: la que elegiste al registrarte`,
+      `Clave del dueño: ${form.pin}`,
+      `Link de turnos para tus clientes: ${bookingLink}`,
+    ].join('\n')
+    const wa = `https://wa.me/?text=${encodeURIComponent(summary)}`
+    const rows = [
+      ['Entrás en', `${origin.replace(/^https?:\/\//, '')}/login`],
+      ['Usuario', `${email} (o ${created.slug})`],
+      ['Contraseña', 'la que elegiste al registrarte'],
+      ['Clave del dueño', form.pin],
+      ['Link de turnos', bookingLink.replace(/^https?:\/\//, '')],
+    ]
+    return (
+      <div className="barber-bg min-h-screen flex items-center justify-center bg-dark-100 px-4 py-10">
+        <div className="w-full max-w-sm">
+          <div className="flex flex-col items-center mb-6 text-center">
+            <CheckCircle2 size={44} className="text-emerald-400 mb-3" />
+            <h1 className="font-display text-3xl text-cream tracking-tight">¡Tu barbería está creada!</h1>
+            <p className="text-cream/45 text-sm mt-1">Guardá estos datos antes de seguir. Te los podés mandar a tu WhatsApp.</p>
+          </div>
+          <div className="card">
+            <dl className="flex flex-col gap-3 mb-5">
+              {rows.map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-cream/40 text-[11px] uppercase tracking-wider">{k}</dt>
+                  <dd className="text-cream text-sm break-all">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <a href={wa} target="_blank" rel="noreferrer"
+               className="btn-gold w-full flex items-center justify-center gap-2">
+              <MessageCircle size={16} /> Mandármelo por WhatsApp
+            </a>
+            <button onClick={() => { navigator.clipboard?.writeText(summary); toast.success('Copiado') }}
+                    className="w-full mt-2 text-sm text-cream/60 hover:text-cream flex items-center justify-center gap-2 py-2">
+              <Copy size={14} /> Copiar todo
+            </button>
+          </div>
+          <button onClick={enterShop} className="block mx-auto mt-5 text-gold hover:underline text-sm font-semibold">
+            Entrar a mi barbería →
+          </button>
+          <p className="text-center text-cream/30 text-xs mt-2">Adentro te espera una guía de 6 pasos para dejarla andando.</p>
+        </div>
+      </div>
+    )
   }
 
   return (

@@ -44,7 +44,11 @@ function MissingMigration() {
 
 export default function BookingsPage() {
   const { tenant } = useAuth()
-  const [tab, setTab] = useState('list')
+  // ?tab=agenda | settings abre directo esa pestaña (lo usa la guía de arranque)
+  const [tab, setTab] = useState(() => {
+    const t = new URLSearchParams(window.location.search).get('tab')
+    return TABS.some(x => x.key === t) ? t : 'list'
+  })
   const [ready, setReady] = useState(null)     // null cargando · true · false (falta migración)
 
   useEffect(() => {

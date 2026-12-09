@@ -4,6 +4,7 @@ import { ShoppingBag, Users, TrendingUp, Moon, FileText, ArrowRight, AlertCircle
 import { customerGrowth } from '../../lib/customers'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
+import SetupGuide from '../../components/saas/SetupGuide'
 import { format } from 'date-fns'
 import { es } from 'date-fns/locale'
 
@@ -82,6 +83,9 @@ export default function AdminDashboard() {
         <p className="page-eyebrow capitalize">{todayLabel}</p>
         <h1 className="section-title">{tenant?.name}</h1>
       </div>
+
+      {/* Guía de arranque (solo barberías nuevas; las de siempre no la ven) */}
+      {simple && <SetupGuide tenant={tenant} />}
 
       {/* Aviso de registros de barberos hoy */}
       {stats.todayDrafts > 0 && (
