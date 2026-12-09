@@ -21,14 +21,33 @@ do $$ begin
 exception when duplicate_object then null; end $$;
 
 -- ------------------------------------------------------------
+-- Códigos de acceso: quien compró el primer mes (Impultienda) entra con
+-- un código que le da más días antes de que arranque la suscripción.
+-- Nadie los lee desde la app (sin políticas = cerrado); solo los usa la función.
+-- ------------------------------------------------------------
+create table if not exists public.saas_access_codes (
+  code       text primary key,
+  days       int  not null check (days between 1 and 365),
+  is_active  boolean not null default true,
+  note       text,
+  created_at timestamptz default now()
+);
+alter table public.saas_access_codes enable row level security;
+insert into public.saas_access_codes (code, days, note)
+values ('MES1', 30, 'Primer mes comprado en Impultienda')
+on conflict (code) do nothing;
+
+-- ------------------------------------------------------------
 -- Alta de una barbería por el propio dueño (después de registrarse).
 -- Corre con permisos elevados pero SOLO para el usuario logueado y
 -- SOLO si todavía no tiene barbería: no puede tocar otras.
 -- ------------------------------------------------------------
+drop function if exists public.saas_create_barbershop(text, text, text);
 create or replace function public.saas_create_barbershop(
   p_name text,
   p_phone text,
-  p_admin_pin text
+  p_admin_pin text,
+  p_code text default null
 ) returns text
 language plpgsql security definer set search_path = public as $$
 declare
@@ -38,6 +57,7 @@ declare
   v_slug   text;
   v_n      int := 1;
   v_tenant uuid;
+  v_days   int := 7;
 begin
   if v_uid is null then raise exception 'no_session'; end if;
   if exists (select 1 from public.profiles where id = v_uid) then
@@ -45,6 +65,12 @@ begin
   end if;
   if coalesce(trim(p_name), '') = '' then raise exception 'falta_nombre'; end if;
   if length(coalesce(p_admin_pin, '')) < 4 then raise exception 'clave_corta'; end if;
+
+  if coalesce(trim(p_code), '') <> '' then
+    select days into v_days from public.saas_access_codes
+     where code = upper(trim(p_code)) and is_active;
+    v_days := coalesce(v_days, 7);
+  end if;
 
   select email into v_email from auth.users where id = v_uid;
   if v_email is null then raise exception 'no_session'; end if;
@@ -64,7 +90,7 @@ begin
   end loop;
 
   insert into public.tenants (name, slug, email, phone, is_active, plan, subscription_status, trial_ends_at)
-  values (trim(p_name), v_slug, v_email, nullif(trim(p_phone), ''), true, 'saas', 'trial', now() + interval '7 days')
+  values (trim(p_name), v_slug, v_email, nullif(trim(p_phone), ''), true, 'saas', 'trial', now() + make_interval(days => v_days))
   returning id into v_tenant;
 
   insert into public.profiles (id, role, tenant_id, full_name)
@@ -80,5 +106,5 @@ begin
   return v_slug;
 end $$;
 
-revoke all on function public.saas_create_barbershop(text, text, text) from public, anon;
-grant execute on function public.saas_create_barbershop(text, text, text) to authenticated;
+revoke all on function public.saas_create_barbershop(text, text, text, text) from public, anon;
+grant execute on function public.saas_create_barbershop(text, text, text, text) to authenticated;

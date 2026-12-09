@@ -72,8 +72,9 @@ export default function SubscriptionPage() {
             <>
               {st.kind === 'trial' ? (
                 <p className="text-cream/55 text-sm mb-6">
-                  {st.daysLeft === 1 ? 'Te queda 1 día' : `Te quedan ${st.daysLeft} días`} de prueba.
-                  Si lo activás ahora, no se corta nada.
+                  {st.daysLeft === 1 ? 'Te queda 1 día' : `Te quedan ${st.daysLeft} días`}.
+                  Dejalo activado ahora: <span className="text-cream">hoy no se cobra nada</span> y el primer cobro es
+                  el {st.endsAt.toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' })}.
                 </p>
               ) : (
                 <p className="text-cream/55 text-sm mb-6">

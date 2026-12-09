@@ -18,6 +18,22 @@ export async function startSubscription(payerEmail) {
   return data.url
 }
 
+// Código de acceso que trae quien compró el primer mes (link del mail de compra: /registrarse?acceso=MES1)
+const CODE_KEY = 'mb_access_code'
+export function rememberAccessCode() {
+  try {
+    const code = new URLSearchParams(window.location.search).get('acceso')
+    if (code) localStorage.setItem(CODE_KEY, code.trim().toUpperCase())
+    return localStorage.getItem(CODE_KEY) || ''
+  } catch { return '' }
+}
+export function getAccessCode() {
+  try { return localStorage.getItem(CODE_KEY) || '' } catch { return '' }
+}
+export function clearAccessCode() {
+  try { localStorage.removeItem(CODE_KEY) } catch {}
+}
+
 export function subscriptionState(tenant) {
   if (!tenant || tenant.plan !== 'saas') return { kind: 'legacy', blocked: false }
   const status = tenant.subscription_status

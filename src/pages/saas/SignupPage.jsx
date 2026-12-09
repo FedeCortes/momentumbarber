@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, Check, MailCheck } from 'lucide-react'
 import BarberPoleMark from '../../components/ui/BarberPoleMark'
 import { supabase } from '../../lib/supabase'
-import { SAAS_PRICE } from '../../lib/subscription'
+import { SAAS_PRICE, rememberAccessCode } from '../../lib/subscription'
 import toast from 'react-hot-toast'
 
 const PERKS = [
@@ -19,6 +19,7 @@ export default function SignupPage() {
   const [showPass, setShowPass] = useState(false)
   const [loading, setLoading] = useState(false)
   const [sentTo, setSentTo] = useState('')
+  const [accessCode] = useState(() => rememberAccessCode()) // compró el primer mes
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -30,7 +31,7 @@ export default function SignupPage() {
       const { data, error } = await supabase.auth.signUp({
         email,
         password: form.password,
-        options: { emailRedirectTo: `${window.location.origin}/crear-barberia` },
+        options: { emailRedirectTo: `${window.location.origin}/crear-barberia${accessCode ? `?acceso=${encodeURIComponent(accessCode)}` : ''}` },
       })
       if (error) throw error
       // Supabase no avisa si el mail ya existe cuando pide confirmación: devuelve un usuario sin identidades
@@ -69,8 +70,17 @@ export default function SignupPage() {
           </div>
         ) : (
           <div className="card">
-            <h2 className="font-display text-xl text-cream mb-1">Probalo 7 días gratis</h2>
-            <p className="text-cream/45 text-sm mb-5">Sin tarjeta. Después {SAAS_PRICE} por mes, cancelás cuando quieras.</p>
+            {accessCode ? (
+              <>
+                <h2 className="font-display text-xl text-cream mb-1">Tu primer mes ya está pago 🙌</h2>
+                <p className="text-cream/45 text-sm mb-5">Creá tu cuenta y en un minuto tenés tu barbería andando.</p>
+              </>
+            ) : (
+              <>
+                <h2 className="font-display text-xl text-cream mb-1">Probalo 7 días gratis</h2>
+                <p className="text-cream/45 text-sm mb-5">Sin tarjeta. Después {SAAS_PRICE} por mes, cancelás cuando quieras.</p>
+              </>
+            )}
 
             <ul className="flex flex-col gap-2 mb-6">
               {PERKS.map(p => (
@@ -114,7 +124,7 @@ export default function SignupPage() {
                 </div>
               </div>
               <button type="submit" disabled={loading} className="btn-gold w-full mt-1">
-                {loading ? 'Creando cuenta...' : 'Empezar prueba gratis'}
+                {loading ? 'Creando cuenta...' : accessCode ? 'Crear mi cuenta' : 'Empezar prueba gratis'}
               </button>
             </form>
           </div>

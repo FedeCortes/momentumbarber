@@ -150,9 +150,9 @@ export default function AdminLayout() {
         if (st.kind !== 'trial') return null
         return (
           <div className="bg-gold/10 border-b border-gold/20 px-4 py-2 flex items-center justify-center gap-3 text-xs text-cream/75">
-            <span>Prueba gratis · {st.daysLeft === 1 ? 'te queda 1 día' : `te quedan ${st.daysLeft} días`}</span>
+            <span>{st.daysLeft === 1 ? 'Te queda 1 día' : `Te quedan ${st.daysLeft} días`} · hoy no pagás nada</span>
             <button onClick={() => navigate('/suscripcion')} className="text-gold font-semibold hover:underline">
-              Activar plan
+              Dejar activado el plan
             </button>
           </div>
         )

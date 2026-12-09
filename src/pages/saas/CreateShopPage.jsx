@@ -4,6 +4,7 @@ import { Eye, EyeOff } from 'lucide-react'
 import BarberPoleMark from '../../components/ui/BarberPoleMark'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
+import { rememberAccessCode, clearAccessCode } from '../../lib/subscription'
 import toast from 'react-hot-toast'
 
 const ERRORS = {
@@ -20,6 +21,7 @@ export default function CreateShopPage() {
   const [form, setForm] = useState({ name: '', phone: '', pin: '' })
   const [showPin, setShowPin] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [accessCode] = useState(() => rememberAccessCode())
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -31,6 +33,7 @@ export default function CreateShopPage() {
         p_name: form.name.trim(),
         p_phone: form.phone.trim(),
         p_admin_pin: form.pin,
+        p_code: accessCode || null,
       })
       if (error) {
         const key = Object.keys(ERRORS).find(k => (error.message || '').includes(k))
@@ -41,6 +44,7 @@ export default function CreateShopPage() {
         }
         return
       }
+      clearAccessCode()
       await loadProfile(session.user.id, { force: true })
       toast.success('¡Listo! Tu barbería está creada')
       navigate('/select')
@@ -60,7 +64,7 @@ export default function CreateShopPage() {
         <div className="flex flex-col items-center mb-8">
           <BarberPoleMark size={56} className="mb-4 shadow-[0_10px_30px_rgba(0,0,0,0.45)]" />
           <h1 className="font-display text-3xl text-cream tracking-tight">Armemos tu barbería</h1>
-          <p className="text-cream/40 text-sm mt-1">Un minuto y ya estás adentro. Tenés 7 días gratis.</p>
+          <p className="text-cream/40 text-sm mt-1">Un minuto y ya estás adentro. {accessCode ? 'Tu primer mes ya está pago.' : 'Tenés 7 días gratis.'}</p>
         </div>
 
         <div className="card">
