@@ -78,7 +78,7 @@ export default function SignupPage() {
             ) : (
               <>
                 <h2 className="font-display text-xl text-cream mb-1">Probalo 7 días gratis</h2>
-                <p className="text-cream/45 text-sm mb-5">Sin tarjeta. Después {SAAS_PRICE} por mes, cancelás cuando quieras.</p>
+                <p className="text-cream/45 text-sm mb-5">Sin tarjeta. Si te sirve, después {SAAS_PRICE} por mes.</p>
               </>
             )}
 
