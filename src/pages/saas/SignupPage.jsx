@@ -31,7 +31,17 @@ export default function SignupPage() {
       const { data, error } = await supabase.auth.signUp({
         email,
         password: form.password,
-        options: { emailRedirectTo: `${window.location.origin}/crear-barberia${accessCode ? `?acceso=${encodeURIComponent(accessCode)}` : ''}` },
+        options: {
+          // De dónde vino (guía, landing, anuncio): queda en los datos del usuario para medir qué trae registros
+          data: (() => {
+            try {
+              const q = new URLSearchParams(window.location.search)
+              const o = {}
+              ;['utm_source', 'utm_medium', 'utm_campaign'].forEach(k => { const v = q.get(k); if (v) o[k] = v.slice(0, 80) })
+              return o
+            } catch { return {} }
+          })(),
+          emailRedirectTo: `${window.location.origin}/crear-barberia${accessCode ? `?acceso=${encodeURIComponent(accessCode)}` : ''}` },
       })
       if (error) throw error
       // Supabase no avisa si el mail ya existe cuando pide confirmación: devuelve un usuario sin identidades
