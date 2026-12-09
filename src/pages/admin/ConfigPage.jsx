@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Plus, Minus, Pencil, Trash2, Eye, EyeOff, Save, Check, X, ChevronDown, ChevronUp, Lock, Boxes, ToggleLeft, ToggleRight, Camera, ImageOff } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
@@ -1045,6 +1046,14 @@ export default function ConfigPage() {
           </div>
         )}
       </div>
+
+      {/* Plan de la barbería (solo plan SaaS): ver el plan y, desde ahí, la baja */}
+      {simple && (
+        <div className="card mb-4 flex items-center justify-between gap-3">
+          <span className="text-cream/70 text-sm font-medium">Tu plan de Momentum</span>
+          <Link to="/suscripcion" className="text-xs text-cream/40 hover:text-cream">Ver mi plan</Link>
+        </div>
+      )}
     </div>
   )
 }
