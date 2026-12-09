@@ -11,6 +11,9 @@ export function AuthProvider({ children }) {
   const [tenantConfig, setTenantConfig] = useState(null) // row from tenant_config (ajustes)
   const [barberSession, setBarberSession] = useState(null) // { barber: {...} }
   const [brandLogo, setBrandLogo] = useState(null)   // logo propio de la barbería (tenant_config.logo_url)
+  // true SOLO si la consulta anduvo y el usuario no tiene perfil (recién registrado → crear su barbería).
+  // Un error de red NO lo prende, así nadie existente termina en «Crear barbería».
+  const [profileMissing, setProfileMissing] = useState(false)
   const [loading, setLoading] = useState(true)
   const loadedUserRef = useRef(null)   // evita recargar el perfil en cada TOKEN_REFRESHED
 
@@ -46,7 +49,7 @@ export function AuthProvider({ children }) {
         setTimeout(() => { if (alive) loadProfile(session.user.id) }, 0)
       } else {
         loadedUserRef.current = null
-        setProfile(null); setTenant(null); setTenantConfig(null); setLoading(false)
+        setProfile(null); setTenant(null); setTenantConfig(null); setProfileMissing(false); setLoading(false)
       }
     })
 
@@ -99,13 +102,14 @@ export function AuthProvider({ children }) {
       // Reintenta ante fallos transitorios de red (si esto no carga, la app
       // queda inutilizable) — hasta 4 intentos con espera creciente.
       let prof = null
+      let queried = false
       for (let attempt = 0; attempt < 4; attempt++) {
         const res = await supabase
           .from('profiles')
           .select('*, tenants(*)')
           .eq('id', userId)
           .maybeSingle()
-        if (!res.error) { prof = res.data; break }
+        if (!res.error) { prof = res.data; queried = true; break }
         if (attempt < 3) await new Promise(r => setTimeout(r, 500 * (attempt + 1)))
       }
 
@@ -113,6 +117,9 @@ export function AuthProvider({ children }) {
         loadedUserRef.current = userId
         setProfile(prof)
         setTenant(prof.tenants || null)
+        setProfileMissing(false)
+      } else if (queried) {
+        setProfileMissing(true)
       }
     } catch (e) {
       console.warn('loadProfile:', e?.message || e)
@@ -197,7 +204,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={{
-      session, profile, tenant, tenantConfig, barberSession, brandLogo, setBrandLogo,
+      session, profile, tenant, tenantConfig, barberSession, brandLogo, setBrandLogo, profileMissing,
       loading, isRoot, isAdmin, isBarber, stockEnabled,
       signIn, signOut, setBarber, clearBarberSession, loadProfile, setStockEnabled, patchTenantConfig,
       rememberProfileUnlock, isProfileUnlocked,

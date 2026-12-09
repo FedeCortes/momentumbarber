@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Eye, EyeOff, Sun, Moon } from 'lucide-react'
 import BarberPoleMark from '../../components/ui/BarberPoleMark'
 import { useAuth } from '../../context/AuthContext'
@@ -109,7 +109,10 @@ export default function LoginPage() {
           </form>
         </div>
 
-        <p className="text-center text-cream/20 text-xs mt-6">Momentum Barber · gestión para barberías</p>
+        <p className="text-center text-cream/45 text-sm mt-6">
+          ¿Tenés una barbería? <Link to="/registrarse" className="text-gold hover:underline">Probá Momentum 7 días gratis</Link>
+        </p>
+        <p className="text-center text-cream/20 text-xs mt-3">Momentum Barber · gestión para barberías</p>
       </div>
     </div>
   )

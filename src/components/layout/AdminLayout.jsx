@@ -9,6 +9,7 @@ import BrandMark from '../ui/BrandMark'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import toast from 'react-hot-toast'
+import { subscriptionState, SAAS_SUBSCRIBE_URL } from '../../lib/subscription'
 
 const navItems = [
   { to: '/admin',          label: 'Dashboard',     icon: LayoutDashboard, end: true },
@@ -142,6 +143,22 @@ export default function AdminLayout() {
           </div>
         </div>
       </header>
+
+      {/* Prueba gratis (solo barberías del plan SaaS; las de siempre no ven nada) */}
+      {isAdmin && (() => {
+        const st = subscriptionState(tenant)
+        if (st.kind !== 'trial') return null
+        return (
+          <div className="bg-gold/10 border-b border-gold/20 px-4 py-2 flex items-center justify-center gap-3 text-xs text-cream/75">
+            <span>Prueba gratis · {st.daysLeft === 1 ? 'te queda 1 día' : `te quedan ${st.daysLeft} días`}</span>
+            {SAAS_SUBSCRIBE_URL && (
+              <a href={SAAS_SUBSCRIBE_URL} target="_blank" rel="noreferrer" className="text-gold font-semibold hover:underline">
+                Activar plan
+              </a>
+            )}
+          </div>
+        )
+      })()}
 
       <div className="flex flex-1">
 

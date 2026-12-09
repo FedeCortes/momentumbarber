@@ -5,6 +5,27 @@ import { supabase } from '../../lib/supabase'
 import EmptyState from '../../components/ui/EmptyState'
 import ConfirmDialog from '../../components/ui/ConfirmDialog'
 import toast from 'react-hot-toast'
+import { subscriptionState } from '../../lib/subscription'
+
+// Estado del plan SaaS (las barberías creadas a mano no muestran nada)
+function PlanBadge({ tenant, onSetStatus }) {
+  if (tenant.plan !== 'saas') return null
+  const st = subscriptionState(tenant)
+  const label = st.kind === 'trial' ? `Prueba · ${st.daysLeft} d`
+    : st.kind === 'active' ? 'Pagando'
+    : st.kind === 'trial_over' ? 'Prueba vencida'
+    : st.kind === 'past_due' ? 'Pago atrasado' : 'Cancelada'
+  const color = st.kind === 'active' ? 'text-emerald-400 border-emerald-400/30'
+    : st.kind === 'trial' ? 'text-gold border-gold/30' : 'text-red-400 border-red-400/30'
+  return (
+    <span className="flex items-center gap-2">
+      <span className={`text-[11px] px-2 py-0.5 rounded-full border ${color}`}>{label}</span>
+      {st.kind === 'active'
+        ? <button onClick={() => onSetStatus(tenant, 'cancelled')} className="text-[11px] text-cream/35 hover:text-red-400">Pausar</button>
+        : <button onClick={() => onSetStatus(tenant, 'active')} className="text-[11px] text-cream/35 hover:text-emerald-400">Marcar pagando</button>}
+    </span>
+  )
+}
 
 function AdminPassCell({ tenantId, password }) {
   const [visible, setVisible] = useState(false)
@@ -58,6 +79,13 @@ export default function RootDashboard() {
       .eq('id', tenant.id)
     if (error) return toast.error('Error al actualizar')
     toast.success(tenant.is_active ? 'Barbería desactivada' : 'Barbería activada')
+    load()
+  }
+
+  async function setSubscription(tenant, status) {
+    const { error } = await supabase.from('tenants').update({ subscription_status: status }).eq('id', tenant.id)
+    if (error) return toast.error('Error al actualizar')
+    toast.success(status === 'active' ? 'Marcada como pagando' : 'Suscripción pausada')
     load()
   }
 
@@ -151,6 +179,7 @@ export default function RootDashboard() {
                   </span>
                 </div>
                 <p className="text-cream/40 text-xs truncate mb-1">{t.email} · @{t.slug}</p>
+                <PlanBadge tenant={t} onSetStatus={setSubscription} />
                 <div className="flex items-center gap-1">
                   <span className="text-cream/30 text-xs">Panel admin:</span>
                   <AdminPassCell tenantId={t.id} password={adminPassMap[t.id]} />

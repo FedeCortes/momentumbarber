@@ -28,6 +28,11 @@ import BarberAgendaPage from './pages/barber/BarberAgendaPage'
 
 import ManualPage from './pages/ManualPage'
 
+import SignupPage from './pages/saas/SignupPage'
+import CreateShopPage from './pages/saas/CreateShopPage'
+import SubscriptionPage from './pages/saas/SubscriptionPage'
+import { subscriptionState } from './lib/subscription'
+
 // Solo Estadísticas se carga aparte: se lleva recharts (~370 kB), que no hace
 // falta descargar para usar el resto de la app.
 const StatsPage = lazy(() => import('./pages/admin/StatsPage'))
@@ -52,24 +57,27 @@ function RequireRoot({ children }) {
 }
 
 function RequireAdminOrBarber({ children }) {
-  const { session, isAdmin, isBarber, loading } = useAuth()
+  const { session, isAdmin, isBarber, loading, tenant } = useAuth()
   if (loading) return <LoadingScreen />
   if (!session) return <Navigate to="/login" replace />
+  if (subscriptionState(tenant).blocked) return <Navigate to="/suscripcion" replace />
   if (!isAdmin && !isBarber) return <Navigate to="/select" replace />
   return children
 }
 
 function RequireBarber({ children }) {
-  const { session, isBarber, loading } = useAuth()
+  const { session, isBarber, loading, tenant } = useAuth()
   if (loading) return <LoadingScreen />
   if (!session) return <Navigate to="/login" replace />
+  if (subscriptionState(tenant).blocked) return <Navigate to="/suscripcion" replace />
   if (!isBarber) return <Navigate to="/select" replace />
   return children
 }
 
 export default function App() {
-  const { session, isRoot, isAdmin, isBarber, loading } = useAuth()
+  const { session, profile, profileMissing, tenant, isRoot, isAdmin, isBarber, loading } = useAuth()
   if (loading) return <LoadingScreen />
+  const blocked = subscriptionState(tenant).blocked
 
   return (
     <Suspense fallback={<LoadingScreen />}>
@@ -77,15 +85,34 @@ export default function App() {
       {/* PÚBLICO: reservas online de cada barbería (sin login) */}
       <Route path="/reservar/:slug" element={<BookingPage />} />
 
+      {/* SaaS: registro propio, alta de la barbería y pantalla de pago */}
+      <Route path="/registrarse" element={
+        session ? <Navigate to="/" replace /> : <SignupPage />
+      } />
+      <Route path="/crear-barberia" element={
+        !session ? <Navigate to="/login" replace />
+          : profile ? <Navigate to="/select" replace />
+          : <CreateShopPage />
+      } />
+      <Route path="/suscripcion" element={
+        !session ? <Navigate to="/login" replace />
+          : blocked ? <SubscriptionPage />
+          : <Navigate to="/" replace />
+      } />
+
       <Route path="/login" element={
         session
-          ? isRoot ? <Navigate to="/root" replace />
+          ? profileMissing ? <Navigate to="/crear-barberia" replace />
+          : isRoot ? <Navigate to="/root" replace />
           : <Navigate to="/select" replace />
           : <LoginPage />
       } />
 
       <Route path="/select" element={
-        session ? <ProfileSelectPage /> : <Navigate to="/login" replace />
+        !session ? <Navigate to="/login" replace />
+          : profileMissing ? <Navigate to="/crear-barberia" replace />
+          : blocked ? <Navigate to="/suscripcion" replace />
+          : <ProfileSelectPage />
       } />
 
       {/* ROOT */}
@@ -120,6 +147,7 @@ export default function App() {
 
       <Route path="/" element={
         !session ? <Navigate to="/login" replace />
+          : profileMissing ? <Navigate to="/crear-barberia" replace />
           : isRoot ? <Navigate to="/root" replace />
           : isBarber ? <Navigate to="/barber" replace />
           : isAdmin ? <Navigate to="/admin" replace />
