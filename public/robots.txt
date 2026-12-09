@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /barberias
 Allow: /registrarse
+Allow: /guias
 Disallow: /admin
 Disallow: /barber
 Disallow: /root

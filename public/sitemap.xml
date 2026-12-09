@@ -2,4 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://momentumbarber.com.ar/barberias</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://momentumbarber.com.ar/registrarse</loc><priority>0.6</priority></url>
+  <url><loc>https://momentumbarber.com.ar/guias</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://momentumbarber.com.ar/guias/clientes-que-no-vienen</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://momentumbarber.com.ar/guias/comision-barbero</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://momentumbarber.com.ar/guias/turnos-online-barberia</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://momentumbarber.com.ar/guias/cierre-de-caja-barberia</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>

@@ -1,2 +1,4 @@
 /barberias    /barberias.html   200
+/guias        /guias.html       200
+/guias/*      /guias/:splat.html 200
 /*    /index.html   200
