@@ -3,6 +3,11 @@
 export const SAAS_PRICE = import.meta.env.VITE_SAAS_PRICE || '$15.000'
 export const SAAS_WHATSAPP = import.meta.env.VITE_SAAS_WHATSAPP || ''
 
+// Link de WhatsApp a soporte de Momentum con el mensaje armado ('' si no hay número cargado)
+export function supportLink(text = 'hola! necesito ayuda con Momentum') {
+  return SAAS_WHATSAPP ? `https://wa.me/${SAAS_WHATSAPP.replace(/\D/g, '')}?text=${encodeURIComponent(text)}` : ''
+}
+
 import { supabase } from './supabase'
 
 // Crea la suscripción mensual en Mercado Pago (función del servidor) y devuelve el link de pago

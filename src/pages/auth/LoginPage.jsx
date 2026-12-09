@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { supabase } from '../../lib/supabase'
 import toast from 'react-hot-toast'
+import { supportLink } from '../../lib/subscription'
 
 export default function LoginPage() {
   const { signIn } = useAuth()
@@ -14,6 +15,31 @@ export default function LoginPage() {
   const [form, setForm] = useState({ identifier: '', password: '' })
   const [showPass, setShowPass] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [forgot, setForgot] = useState(false)       // modo «¿Olvidaste tu contraseña?»
+  const [resetSent, setResetSent] = useState('')     // email al que se mandó el link
+
+  // Manda el link para crear una contraseña nueva (acepta email o usuario/slug)
+  async function handleForgot(e) {
+    e.preventDefault()
+    let email = form.identifier.trim()
+    if (!email) return toast.error('Poné tu email o tu usuario')
+    setLoading(true)
+    try {
+      if (!email.includes('@')) {
+        const { data: tenantEmail } = await supabase.rpc('get_tenant_email_by_slug', { p_slug: email.toLowerCase() })
+        if (!tenantEmail) { toast.error('No encontramos ese usuario'); return }
+        email = tenantEmail
+      }
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/nueva-clave` })
+      if (error) throw error
+      setResetSent(email)
+    } catch {
+      toast.error('No pudimos mandar el mail ahora. Probá en un rato o escribinos.')
+    } finally {
+      setLoading(false)
+    }
+  }
+  const sup = supportLink('hola! necesito ayuda para entrar a Momentum')
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -66,7 +92,33 @@ export default function LoginPage() {
 
         {/* Card */}
         <div className="card">
-          <h2 className="font-display text-xl text-cream mb-6">Iniciar sesión</h2>
+          <h2 className="font-display text-xl text-cream mb-6">{forgot ? 'Recuperar contraseña' : 'Iniciar sesión'}</h2>
+          {forgot ? (
+            resetSent ? (
+              <div className="flex flex-col gap-4">
+                <p className="text-cream/70 text-sm">
+                  Te mandamos un mail a <span className="text-cream">{resetSent}</span> con un link para crear tu contraseña nueva.
+                  Mirá también en spam o promociones.
+                </p>
+                <button onClick={() => { setForgot(false); setResetSent('') }} className="btn-gold w-full">Volver</button>
+              </div>
+            ) : (
+              <form onSubmit={handleForgot} className="flex flex-col gap-4">
+                <div>
+                  <label className="label">Tu email o usuario</label>
+                  <input type="text" className="input-dark" placeholder="mi-barberia  o  email@ejemplo.com"
+                         value={form.identifier} onChange={e => setForm(f => ({ ...f, identifier: e.target.value }))}
+                         autoCapitalize="none" autoFocus />
+                </div>
+                <button type="submit" disabled={loading} className="btn-gold w-full">
+                  {loading ? 'Enviando...' : 'Mandarme el link'}
+                </button>
+                <button type="button" onClick={() => setForgot(false)} className="text-cream/45 hover:text-cream text-xs">
+                  Volver a iniciar sesión
+                </button>
+              </form>
+            )
+          ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>
               <label className="label">Usuario o email</label>
@@ -106,12 +158,21 @@ export default function LoginPage() {
             <button type="submit" disabled={loading} className="btn-gold w-full mt-2">
               {loading ? 'Ingresando...' : 'Ingresar'}
             </button>
+            <button type="button" onClick={() => setForgot(true)} className="text-cream/45 hover:text-cream text-xs">
+              ¿Olvidaste tu contraseña?
+            </button>
           </form>
+          )}
         </div>
 
         <p className="text-center text-cream/45 text-sm mt-6">
           ¿Tenés una barbería? <Link to="/registrarse" className="text-gold hover:underline">Probá Momentum 7 días gratis</Link>
         </p>
+        {sup && (
+          <p className="text-center mt-3">
+            <a href={sup} target="_blank" rel="noreferrer" className="text-cream/40 hover:text-cream text-xs">¿Necesitás ayuda? Hablar con soporte</a>
+          </p>
+        )}
         <p className="text-center text-cream/20 text-xs mt-3">Momentum Barber · gestión para barberías</p>
       </div>
     </div>

@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import { supabase } from '../../lib/supabase'
 import toast from 'react-hot-toast'
+import { supportLink } from '../../lib/subscription'
 
 export default function ProfileSelectPage() {
   const { tenant, profile, setBarber, signOut, clearBarberSession, rememberProfileUnlock, isProfileUnlocked } = useAuth()
@@ -175,6 +176,12 @@ export default function ProfileSelectPage() {
             <button onClick={handleAdminLogin} disabled={loading} className="btn-gold w-full">
               {loading ? 'Verificando...' : 'Ingresar como admin'}
             </button>
+            {supportLink() && (
+              <a href={supportLink(`hola! me olvidé la clave del dueño de ${tenant?.name || 'mi barbería'} (@${tenant?.slug || ''})`)}
+                 target="_blank" rel="noreferrer" className="block text-center text-cream/40 hover:text-cream text-xs mt-3">
+                ¿Te olvidaste la clave? Hablar con soporte
+              </a>
+            )}
           </div>
         )}
 

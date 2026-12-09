@@ -9,7 +9,7 @@ import BrandMark from '../ui/BrandMark'
 import { useAuth } from '../../context/AuthContext'
 import { useTheme } from '../../context/ThemeContext'
 import toast from 'react-hot-toast'
-import { subscriptionState } from '../../lib/subscription'
+import { subscriptionState, supportLink } from '../../lib/subscription'
 
 const navItems = [
   { to: '/admin',          label: 'Dashboard',     icon: LayoutDashboard, end: true },
@@ -125,6 +125,13 @@ export default function AdminLayout() {
                     <p className="text-cream text-sm font-semibold truncate">{displayName}</p>
                     <p className="text-cream/40 text-xs">{role}</p>
                   </div>
+                  {tenant?.plan === 'saas' && supportLink() && (
+                    <a href={supportLink(`hola! necesito ayuda con Momentum en ${tenant?.name || 'mi barbería'}`)}
+                       target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}
+                       className="block w-full text-left px-4 py-2.5 text-sm text-cream/60 hover:text-cream hover:bg-dark-300/50 transition-colors">
+                      Hablar con soporte
+                    </a>
+                  )}
                   <button
                     onClick={() => { setMenuOpen(false); handleSwitchProfile() }}
                     className="w-full text-left px-4 py-2.5 text-sm text-cream/60 hover:text-cream hover:bg-dark-300/50 transition-colors"

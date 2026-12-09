@@ -31,6 +31,7 @@ import ManualPage from './pages/ManualPage'
 import SignupPage from './pages/saas/SignupPage'
 import CreateShopPage from './pages/saas/CreateShopPage'
 import SubscriptionPage from './pages/saas/SubscriptionPage'
+import ResetPasswordPage from './pages/auth/ResetPasswordPage'
 import { subscriptionState } from './lib/subscription'
 
 // Solo Estadísticas se carga aparte: se lleva recharts (~370 kB), que no hace
@@ -84,6 +85,9 @@ export default function App() {
     <Routes>
       {/* PÚBLICO: reservas online de cada barbería (sin login) */}
       <Route path="/reservar/:slug" element={<BookingPage />} />
+
+      {/* Link del mail «Restablecer contraseña» */}
+      <Route path="/nueva-clave" element={<ResetPasswordPage />} />
 
       {/* SaaS: registro propio, alta de la barbería y pantalla de pago */}
       <Route path="/registrarse" element={
