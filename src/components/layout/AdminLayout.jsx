@@ -2,7 +2,7 @@ import { Outlet, NavLink, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, Users, Settings, ShoppingBag,
   FileText, Moon, BarChart2, LogOut, ReceiptText,
-  ChevronDown, Sun, MoreHorizontal, HelpCircle, Contact, CalendarCheck
+  ChevronDown, Sun, MoreHorizontal, HelpCircle, Contact, CalendarCheck, MessageCircle
 } from 'lucide-react'
 import { useState } from 'react'
 import BrandMark from '../ui/BrandMark'
@@ -85,6 +85,11 @@ export default function AdminLayout() {
     clearBarberSession()
     navigate('/select')
   }
+
+  // Soporte por WhatsApp para barberías del plan SaaS (las de siempre te escriben directo)
+  const supportHref = tenant?.plan === 'saas'
+    ? supportLink(`hola! soy de ${tenant?.name || 'mi barbería'} (@${tenant?.slug || ''}) y necesito ayuda con Momentum`)
+    : ''
 
   const displayName = isBarber ? barberSession?.barber?.name : (tenant?.name || 'Admin')
   const role = isBarber ? 'Barbero' : 'Administrador'
@@ -175,6 +180,13 @@ export default function AdminLayout() {
           </div>
           <div className="mt-auto pt-2 border-t border-dark-400/30">
             <SidebarLink {...manualItem} />
+            {supportHref && (
+              <a href={supportHref} target="_blank" rel="noreferrer"
+                 className="flex items-center gap-3 px-4 py-2.5 mx-2 rounded-xl text-sm font-medium text-emerald-400/80 hover:text-emerald-400 hover:bg-dark-300/60 transition-all">
+                <MessageCircle size={16} strokeWidth={1.8} />
+                <span>Hablar con soporte</span>
+              </a>
+            )}
           </div>
         </aside>
 
@@ -214,6 +226,14 @@ export default function AdminLayout() {
                   )}
                 </NavLink>
               ))}
+              {/* Soporte por WhatsApp (barberías nuevas) */}
+              {supportHref && (
+                <a href={supportHref} target="_blank" rel="noreferrer" onClick={() => setMoreOpen(false)}
+                   className="flex items-center gap-3 px-5 py-3.5 text-sm font-medium text-emerald-400/90 border-b border-dark-400/25">
+                  <MessageCircle size={18} strokeWidth={1.6} />
+                  <span>Hablar con soporte</span>
+                </a>
+              )}
               {/* Manual — siempre pegado abajo de todo */}
               <NavLink
                 to={manualItem.to}
